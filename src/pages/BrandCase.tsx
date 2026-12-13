@@ -42,7 +42,7 @@ export default function BrandCase() {
 
       <div className={s.body}>
         {!p.approved && (
-          <p className={s.note}>Draft preview. The approved logo, mascot and application files replace the plates below once Sruthi supplies them. Nothing here is a generated logo.</p>
+          <p className={s.note}>Draft preview. Sruthi is still confirming the final lockup, type and credits. Rendered applications are labelled as mockups.</p>
         )}
         {p.focus && (
           <section className={s.brief}>
@@ -63,7 +63,7 @@ export default function BrandCase() {
                 return (
                   <button key={title} type="button" className={s.plate} onClick={(e) => { opener.current = e.currentTarget; setOpen(idx) }}>
                     {m ? <img src={m.src} alt={m.alt} loading="lazy" /> : <span className={s.plateMark}>{p.title}</span>}
-                    <span className={s.plateCap}>{title}{!m && ' · pending'}</span>
+                    <span className={s.plateCap}>{title}{!m && ' · pending'}{m?.credit && <small>{m.credit}</small>}</span>
                   </button>
                 )
               })}

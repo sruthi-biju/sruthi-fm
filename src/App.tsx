@@ -11,6 +11,7 @@ const BrandCase = lazy(() => import('./pages/BrandCase'))
 const SideQuestsPage = lazy(() => import('./pages/SideQuestsPage'))
 const QuestPlayer = lazy(() => import('./pages/QuestPlayer'))
 const DeadAirPage = lazy(() => import('./pages/DeadAirPage'))
+const PixelGardenPage = lazy(() => import('./pages/PixelGardenPage'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: '/branding/:slug', element: l(<BrandCase />) },
       { path: '/side-quests', element: l(<SideQuestsPage />) },
       { path: '/side-quests/dead-air', element: l(<DeadAirPage />) },
+      { path: '/side-quests/pixel-garden', element: l(<PixelGardenPage />) },
       { path: '/side-quests/:slug', element: l(<QuestPlayer />) },
       { path: '/about', element: l(<About />) },
       { path: '/contact', element: l(<Contact />) },

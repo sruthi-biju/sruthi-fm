@@ -7,6 +7,10 @@ export interface MediaItem {
   credit?: string
   width?: number
   height?: number
+  /** Poster frame for a video. */
+  poster?: string
+  /** What the viewer is looking at: Real footage, Mockup, AI-generated render and so on. */
+  label?: string
 }
 
 export interface ProjectLink { label: string; href: string }
@@ -33,6 +37,12 @@ export interface Project {
   decisions?: string[]
   outcome?: string
   lessons?: string[]
+  howItWorks?: string
+  steps?: string[]
+  toolsNote?: string
+  publication?: { title: string; venue: string; href: string; authors: string }
+  featured?: string
+  endCard?: string
   media?: MediaItem[]
   links?: ProjectLink[]
   credits?: string[]

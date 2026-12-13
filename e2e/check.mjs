@@ -6,7 +6,7 @@ import fs from 'node:fs'
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173'
 const CHROME = process.env.CHROME_PATH ?? '/usr/bin/google-chrome'
 const SHOTS = process.argv.includes('--shots')
-const ROUTES = ['/', '/work', '/tech', '/tech/humanoid-robot', '/tech/daetal', '/branding', '/branding/xed7', '/branding/arc-story-design', '/side-quests', '/side-quests/sonderfolk', '/side-quests/dead-air', '/about', '/contact', '/nope', '/?ask=1']
+const ROUTES = ['/', '/work', '/tech', '/tech/humanoid-robot', '/tech/daetal', '/tech/career-atlas', '/tech/hintboxd', '/branding', '/branding/xed7', '/branding/arc-story-design', '/side-quests', '/side-quests/sonderfolk', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/contact', '/nope', '/?ask=1']
 const SIZES = [[1440, 900], [768, 1024], [390, 844], [320, 568], [844, 390]]
 const results = []
 const fail = (m) => { results.push('FAIL ' + m); console.log('FAIL', m) }
@@ -90,14 +90,29 @@ await page.goto(BASE + '/work?category=tech', { waitUntil: 'networkidle' })
 await page.getByRole('button', { name: 'Ask Mini Sruthi' }).click()
 await page.waitForFunction(() => location.search.includes('ask=1'))
 await page.getByRole('dialog').waitFor()
-await page.getByRole('button', { name: 'What did you build in robotics?' }).click()
-await page.getByText('track a face and blink').waitFor()
+await page.getByRole('button', { name: 'Which project features a fox tailor?' }).click()
+await page.getByText('a fox tailor for larger streetwear graphics').waitFor()
 pass('Mini Sruthi answers a suggested question locally')
 await page.keyboard.press('Escape')
 await page.waitForFunction(() => !location.search.includes('ask') && location.search.includes('category=tech'))
 await page.waitForTimeout(200)
 const focused = await page.evaluate(() => document.activeElement?.textContent ?? '')
 focused.includes('Ask Mini Sruthi') ? pass('Close removes only ask param and returns focus') : fail('focus return: ' + focused)
+// claw machine
+await page.goto(BASE + '/side-quests', { waitUntil: 'networkidle' })
+await page.locator('[aria-roledescription="claw machine"]').focus()
+for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft')
+await page.keyboard.press('Space')
+await page.waitForTimeout(3600)
+const won = await page.locator('[role=status]').innerText()
+won.includes('Sonderfolk') ? pass('Claw machine wins a side quest by keyboard') : fail('claw: ' + won)
+// pixel garden
+await page.goto(BASE + '/side-quests/pixel-garden', { waitUntil: 'networkidle' })
+await page.getByRole('radio', { name: 'Storm' }).check()
+await page.waitForTimeout(4000)
+const lbl = await page.locator('canvas').first().getAttribute('aria-label')
+const m = lbl.match(/with (\d+) of (\d+) leaves/)
+m && +m[1] < +m[2] ? pass('Storm strips leaves in the pixel garden') : fail('garden: ' + lbl)
 // game
 await page.goto(BASE + '/side-quests/dead-air', { waitUntil: 'networkidle' })
 await page.waitForTimeout(900)

@@ -1,0 +1,16 @@
+.wrap { margin: 0; display: grid; gap: 8px; }
+.canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: radial-gradient(ellipse at 50% 30%, #3b2d6e 0%, #1c1438 70%);
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 #000;
+  cursor: grab;
+  touch-action: none;
+}
+.canvas:active { cursor: grabbing; }
+.canvas:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.cap { display: flex; justify-content: space-between; font: 1.1rem/1 var(--font-mono); color: var(--muted); text-transform: capitalize; }

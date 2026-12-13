@@ -90,6 +90,9 @@ export function StationShell() {
             <Link to="/">Studio</Link> <Link to="/work">Work</Link> <Link to="/tech">Tech</Link> <Link to="/branding">Branding</Link>{' '}
             <Link to="/side-quests">Side quests</Link> <Link to="/about">About</Link> <Link to="/contact">Contact</Link>
           </nav>
+          <nav aria-label="Elsewhere">
+            {site.socials.map((l) => <a key={l.href} href={l.href} rel="noopener me" target="_blank">{l.label}</a>)}
+          </nav>
         </footer>
       )}
       <TuneFlash />

@@ -41,7 +41,6 @@ Browser-visible values start with `VITE_`. Server secrets never do.
 * `VITE_INCLUDE_DRAFTS` — `true` shows draft project copy (current state; a "Draft preview" tag appears in the header). Set to `false` for launch, and set `"approved": true` on each project Sruthi signs off. Unapproved files are then removed from the bundle at build time.
 * `VITE_CONTACT_MODE` — `none` (visitors can copy their drafted message; nothing pretends to send), `email` (needs `VITE_PUBLIC_EMAIL`; shows Open email app and Copy address) or `api` (posts to `/api/contact`).
 * `VITE_ASK_MODE` — `local` (saved answers, no network) or `connected` (calls `/api/ask`, shows a third-party processing notice first and falls back to saved answers on failure).
-* `VITE_RESUME_URL` — shows the Résumé button on About when set.
 
 ### Enabling the server adapters
 

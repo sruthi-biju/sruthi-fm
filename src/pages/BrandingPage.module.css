@@ -38,3 +38,6 @@
 .pager { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .sleeve { transform: none; } }
 html[data-motion='paused'] .sleeve { transform: none; transition: none; }
+
+.photo { position: absolute; left: 8%; right: 8%; top: 33%; width: 84%; height: 50%; object-fit: cover; border: 3px solid var(--ink); pointer-events: none; }
+.also { color: var(--muted); max-width: 60ch; margin-top: 28px; }

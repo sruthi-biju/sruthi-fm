@@ -27,3 +27,5 @@
 .endLink { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; background: var(--b-ink); color: var(--b-bg); text-decoration: none; font: 700 1.1rem/1 var(--font-pixel); }
 .endLink:hover { color: var(--b-bg); box-shadow: 4px 4px 0 var(--b-ac); }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+.plateCap small { display: block; font-size: 0.85em; opacity: 0.8; margin-top: 3px; font-weight: 400; }

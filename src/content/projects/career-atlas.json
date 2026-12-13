@@ -1,0 +1,19 @@
+{
+  "slug": "career-atlas",
+  "category": "tech",
+  "order": 5,
+  "title": "Career Atlas",
+  "kind": "3D career explorer",
+  "summary": "An interactive 3D map of 46 career profiles and four stream guides. Students can start with one familiar job and follow its connections to less familiar options.",
+  "tags": ["Python", "embeddings", "clustering", "3D graph", "gesture controls"],
+  "howItWorks": "Search for a role or select a node. Read its note, highlight neighbouring paths and follow a connection. Optional camera controls let you point to preview, use two fingers to select and pinch to zoom.",
+  "decisions": ["The map combines links written into the notes with clusters based on similarities in the text. Camera frames stay in the browser, and mouse and search controls remain available."],
+  "tools": ["Python", "Markdown", "MiniLM embeddings", "Clustering", "Browser-based 3D graph", "Gesture controls"],
+  "media": [
+    { "src": "/work/career-atlas/demo.mp4", "poster": "/work/career-atlas/demo-poster.webp", "alt": "Screen recording of Career Atlas: a 3D graph of career notes over a webcam view, steered with hand gestures while the side panel opens career profiles.", "caption": "Exploring the map with hand gestures.", "label": "Screen recording" }
+  ],
+  "links": [{ "label": "View the repository", "href": "https://github.com/sruthi-biju/Career-Atlas" }],
+  "chatAnswer": "Career Atlas connects 46 career profiles and four stream guides. Explore with search, a mouse or optional hand gestures.",
+  "approved": false,
+  "chatApproved": false
+}

@@ -33,20 +33,44 @@ export const site = {
   name: 'Sruthi FM',
   owner: 'Sruthi Biju',
   frequency: '88.4',
-  tagline: 'I build robots and AI tools, and design brand identities.',
+  tagline: 'I build AI solutions, design brands and tell stories.',
+  supporting: 'I’m Sruthi Biju, an AI engineer at TCS. I started in robotics. These days I work on generative AI and solution architecture.',
+  altTagline: 'From teaching a robot to blink to teaching AI when to ask a question.',
+  shortBio: 'I’m Sruthi, an AI engineer with roots in robotics. I design generative AI solutions, create brand identities and tell stories through short videos.',
   aboutIntro:
-    'I’m Sruthi Biju. I studied Robotics and Automation, and I spend as much time thinking about how a robot blinks as how a logo looks on a T-shirt.',
+    'I started in robotics, where one of the questions our team had to answer was when a robot should blink. These days I work in generative AI, and I find myself asking a different version of that question. When should an assistant answer, and when should it ask for more context?',
+  about: [
+    'I’m an AI Engineer at TCS. In our AI enablement programme, I take a use case from a stakeholder, design a solution, build a proof of concept and present it back to them.',
+    'College also gave me a lot of practice in front of people. I volunteered with IEEE and our campus communities, led design teams and helped organise technical events. I’ve trained and spoken to audiences of more than 500 people.',
+    'I’ve worked on branding for SIVA Robotics & Automation Pvt. Ltd., Bytenora, XED7 and Arc Story Design. Away from the engineering work, I make short videos, collect stories and read about psychology and mental wellbeing.',
+  ],
+  cta: 'Have a project in mind? Tell me what you want someone to notice first.',
+  socials: [
+    { label: 'GitHub', href: 'https://github.com/sruthi-biju' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sruthibiju-/' },
+    { label: 'Instagram · Sonderfolk', href: 'https://www.instagram.com/sonderfolk_/' },
+  ],
+  timeline: [
+    { when: '2022', label: 'Robotics at ASIET', detail: 'I started my Robotics and Automation degree in Kalady. Three small Arduino builds showed me how a few lines of code could make something move.' },
+    { when: '2024', label: 'Community work', detail: 'I became technical lead of The Robotics Society at ASIET and joint secretary of our IEEE student branch. I helped run technical events and an assistive technology makeathon.' },
+    { when: 'Dec 2024 to Apr 2026', label: 'A face that responds', detail: 'I led research and documentation for an eight-person team building a 26-degree-of-freedom humanoid face. The project led to an IEEE conference paper.' },
+    { when: 'Jan 2025 to Mar 2026', label: 'Design leadership', detail: 'As design lead for IEEE RAS Kerala Chapter and Hack Club ASIET, I worked on visual identities and outreach and mentored student designers.' },
+    { when: 'Aug 2025 to Jan 2026', label: 'DRDO CAIR', detail: 'I spent six months in Bengaluru studying how groups of simulated aerial vehicles coordinate as conditions change.' },
+    { when: 'Jun 2026', label: 'Graduation', detail: 'I graduated from Adi Shankara Institute of Engineering and Technology with a B.Tech in Robotics and Automation and an 8.98/10 CGPA.' },
+    { when: '23 Jul 2026', label: 'Joining TCS', detail: 'I joined Tata Consultancy Services as a Systems Engineer.' },
+    { when: 'Dec 2026', label: 'AI engineering', detail: 'My role is now AI Engineer. During AI enablement training I design and build proofs of concept for stakeholder use cases, then present the results to the people who brought us the problem.' },
+  ],
+  brandCredits: ['SIVA Robotics & Automation Pvt. Ltd.', 'Bytenora'],
   publicEmail: (import.meta.env.VITE_PUBLIC_EMAIL ?? '').trim(),
   contactMode: (import.meta.env.VITE_CONTACT_MODE ?? 'none') as 'none' | 'email' | 'api',
   askMode: (import.meta.env.VITE_ASK_MODE ?? 'local') as 'local' | 'connected',
-  resumeUrl: (import.meta.env.VITE_RESUME_URL ?? '').trim(),
   siteUrl: (import.meta.env.VITE_SITE_URL ?? '').trim(),
 }
 
 /** Every route the guide and server adapter may link to. */
 export function knownRoutes(): string[] {
   return [
-    '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/about', '/contact',
+    '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/contact',
     ...projects.map(projectPath),
   ]
 }

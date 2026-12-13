@@ -1,0 +1,16 @@
+{
+  "slug": "nsap-classifier",
+  "category": "tech",
+  "order": 7,
+  "title": "NSAP Classifier",
+  "kind": "Machine learning study",
+  "summary": "A machine learning experiment using district-level pension data from the National Social Assistance Programme.",
+  "tags": ["machine learning", "AutoAI", "LightGBM", "classification", "public data"],
+  "howItWorks": "I compared nine AutoAI pipelines using the district-wise pension dataset from AIKosh. The selected pipeline used a LightGBM ensemble.",
+  "decisions": ["The inputs describe groups of people. Evaluation on district records does not establish whether an individual qualifies for a benefit."],
+  "tools": ["IBM Cloud", "watsonx.ai AutoAI", "LightGBM", "Structured classification"],
+  "links": [{ "label": "View the repository", "href": "https://github.com/sruthi-biju/NSAP-Classifier" }],
+  "chatAnswer": "Sruthi compared nine classification pipelines on district-level pension data. The project is a machine learning study.",
+  "approved": false,
+  "chatApproved": false
+}

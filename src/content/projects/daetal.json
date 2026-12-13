@@ -3,11 +3,27 @@
   "category": "tech",
   "order": 2,
   "title": "Daetal",
-  "kind": "Knowledge portal concept",
-  "summary": "A personal knowledge portal concept that groups links and notes into searchable topics.",
-  "tags": ["software", "search", "knowledge management", "concept"],
-  "focus": ["Save a link or note", "Group it into a topic", "Find it again through search"],
-  "chatAnswer": "Daetal is a concept for a personal knowledge portal that groups links and notes into searchable topics.",
+  "kind": "Personal library with an assistant",
+  "summary": "A personal library for links, posts, videos and notes that you can search by what you meant to learn.",
+  "tags": ["TanStack Start", "PostgreSQL", "Gemini", "search", "product design", "full stack"],
+  "role": "Product design and full-stack development",
+  "year": "May 2026 onward",
+  "challenge": "I can usually remember why I saved a link. Remembering the page title, the app or the folder is another story. I wanted to search by what I meant to learn.",
+  "contribution": "I built a personal library for links, posts, videos and notes using TanStack Start and PostgreSQL. Gemini 2.5 Flash suggests a category, tags and a short summary. The assistant searches saved material and can open a linked page for context.",
+  "steps": [
+    "Save a tutorial and add a note about the problem it solved.",
+    "Review its generated summary and tags.",
+    "Later, search for the problem or ask the library a question.",
+    "Open the matching item and return to the original tutorial."
+  ],
+  "decisions": ["I kept conversations as threads so a question about a saved item could continue later. The original link stays available alongside the summary."],
+  "tools": ["TanStack Start", "PostgreSQL", "Gemini 2.5 Flash"],
+  "media": [
+    { "src": "/work/daetal/screen-1.webp", "alt": "Daetal landing page on a navy background: Your personal portal for everything you save.", "caption": "Landing page.", "label": "Design concept", "width": 1600, "height": 813 },
+    { "src": "/work/daetal/screen-2.webp", "alt": "Daetal dashboard in dark mode with coloured tag chips and three saved items.", "caption": "Dashboard concept. Topics and tags bring saved references back into view.", "label": "Design concept", "width": 1600, "height": 811 },
+    { "src": "/work/daetal/screen-3.webp", "alt": "The same Daetal dashboard in a light cream and rust theme.", "caption": "The light theme of the same dashboard.", "label": "Design concept", "width": 1600, "height": 817 }
+  ],
+  "chatAnswer": "Sruthi built Daetal to find links and notes by what they were about. It suggests tags and summaries and lets you ask questions about your saved library.",
   "approved": false,
   "chatApproved": false
 }

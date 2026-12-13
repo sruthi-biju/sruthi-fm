@@ -1,35 +1,47 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Icon } from '../components/Icon'
+import { PixelPlant } from '../components/PixelPlant'
 import { site } from '../content'
 import { useMeta } from '../lib/useMeta'
 import { useStation } from '../lib/station'
 import s from './About.module.css'
 
-/** Milestones stay empty until Sruthi supplies verified ones; nothing is inferred from mockups. */
-const MILESTONES: { label: string; detail: string }[] = [{ label: 'Robotics and Automation', detail: 'Studied Robotics and Automation' }]
-
 export default function About() {
-  useMeta('About', 'About Sruthi Biju: robotics, AI tools and brand identity design.')
+  useMeta('About', site.shortBio)
   const [face, setFace] = useState<'smile' | 'cheer'>('smile')
   const { play } = useStation()
+  const track = useRef<HTMLOListElement>(null)
+  const [reached, setReached] = useState(0)
+
+  // The metro train rides down the timeline as each stop scrolls into view.
+  useEffect(() => {
+    const el = track.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setReached(site.timeline.length - 1); return }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setReached((r) => Math.max(r, Number((e.target as HTMLElement).dataset.i)))
+    }, { rootMargin: '0px 0px -35% 0px' })
+    el.querySelectorAll('li').forEach((li) => io.observe(li))
+    return () => io.disconnect()
+  }, [])
+
   return (
     <div className={`page ${s.page}`}>
       <div className="night-bg" />
       <div className={s.grid}>
         <figure className={s.portrait}>
           <button type="button" className={s.faceBtn} onClick={() => { setFace((f) => (f === 'smile' ? 'cheer' : 'smile')); play('soft') }} aria-label="Say hi to pixel Sruthi">
-            <img className="sprite" src={`/art/${face}.webp`} alt="Pixel portrait of Sruthi in lavender glasses and star headphones" width={512} height={512} />
+            <img className="sprite" src={`/art/${face}.webp`} alt="Pixel portrait of Sruthi in lavender glasses, star headphones and a brown dress" width={512} height={512} />
           </button>
           <figcaption>Tap to say hi.</figcaption>
         </figure>
         <div className={s.text}>
           <h1 className={s.badge}>About Sruthi</h1>
-          <p className={s.role}>Robotics, AI tools and brand identity</p>
+          <p className={s.role}>AI engineer with roots in robotics</p>
           <p className={s.intro}>{site.aboutIntro}</p>
-          {site.resumeUrl && (
-            <a href={site.resumeUrl} className="btn" download>Résumé <Icon name="arrow" /></a>
-          )}
+          {site.about.map((p) => <p key={p.slice(0, 20)} className={s.para}>{p}</p>)}
+          <ul className={s.socials} aria-label="Elsewhere">
+            {site.socials.map((l) => <li key={l.href}><a href={l.href} rel="noopener me" target="_blank">{l.label}</a></li>)}
+          </ul>
           <div className={s.links}>
             <Link to="/tech" className="btn small teal">01 Tech</Link>
             <Link to="/branding" className="btn small">02 Branding</Link>
@@ -38,13 +50,28 @@ export default function About() {
         </div>
       </div>
       <section className={s.line} aria-labelledby="ms">
-        <h2 id="ms">Milestones</h2>
-        <ol className={s.track}>
-          {MILESTONES.map((m) => (
-            <li key={m.label}><span className={s.stop} aria-hidden="true" /><strong>{m.label}</strong><small>{m.detail}</small></li>
-          ))}
-        </ol>
-        <img className={`sprite ${s.train}`} src="/art/metro.webp" alt="" width={512} height={512} loading="lazy" />
+        <h2 id="ms">How I got here</h2>
+        <div className={s.lineGrid}>
+          <ol className={s.track} ref={track} style={{ ['--n' as string]: site.timeline.length, ['--at' as string]: reached }}>
+            {site.timeline.map((m, i) => (
+              <li key={m.label} data-i={i} data-on={i <= reached || undefined}>
+                <span className={s.stop} aria-hidden="true" />
+                <span className={s.when}>{m.when}</span>
+                <strong>{m.label}</strong>
+                <small>{m.detail}</small>
+              </li>
+            ))}
+            <img className={`sprite ${s.train}`} src="/art/metro.webp" alt="" width={512} height={512} loading="lazy" aria-hidden="true" />
+          </ol>
+          <aside className={s.garden}>
+            <PixelPlant kind="cherry" wind="breeze" dir={1} seed={11} />
+            <p>Shake the tree. There are <Link to="/side-quests/pixel-garden">more in the garden</Link>.</p>
+          </aside>
+        </div>
+      </section>
+      <section className={s.cta}>
+        <p>{site.cta}</p>
+        <Link to="/contact" className="btn">Get in touch</Link>
       </section>
     </div>
   )

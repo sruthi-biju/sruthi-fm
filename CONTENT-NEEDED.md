@@ -1,56 +1,23 @@
-# Content needed from Sruthi
+# Content still needed from Sruthi
 
-Everything on the site is draft copy from the handoff brief. Nothing below was invented; these are the gaps. Mark a project `"approved": true` in `src/content/projects/<slug>.json` once its copy is confirmed.
+Every project ships as a draft (`approved: false`) and every chat answer is off (`chatApproved: false`).
+The live site shows drafts because `.env` sets `VITE_INCLUDE_DRAFTS=true`. Set a project's `approved`
+to `true` once you've checked it, and set `VITE_INCLUDE_DRAFTS=false` when everything you want is approved.
 
-## Site-wide
-- [ ] Confirm the tagline: “I build robots and AI tools, and design brand identities.”
-- [ ] Confirm or rewrite the About intro (currently the suggested line from the brief).
-- [ ] Verified milestones for the About timeline (only “Studied Robotics and Automation” is shown; the mockup's ASIET, IEEE, DRDO and TCS labels were not used).
-- [ ] Résumé PDF (and permission to publish it) → put in `public/` and set `VITE_RESUME_URL`.
-- [ ] Contact path: public email address, or a mail provider for the form (`CONTACT_*`). This is a launch requirement.
-- [ ] Public links (GitHub, LinkedIn, Behance, etc.). None are shown until supplied.
-- [ ] Domain name and canonical URL (`VITE_SITE_URL`).
-- [ ] OK to show the Kochi local time in the tuning strip.
+## Permissions and credits
+- [ ] Humanoid robot: permission to publish the lab video, the bench photo and the robot crops from Fig. 8 of the paper. Who took them?
+- [ ] Humanoid robot: confirm the mentor list (only Dr. Sreepriya S is shown; the proposal also names Dr. Ramani Bai V and P V Rajaraman as advisors).
+- [ ] Humanoid robot: confirm which build the page describes. The page uses the general split (main computer for vision and speech, microcontrollers for servos).
+- [ ] Career Atlas: the screen recording shows your webcam and room. Keep it, or send a recording without the camera.
+- [ ] Daetal: confirm the three screens can be public. The fourth (with your username) was left out.
+- [ ] xed7: final lockup, typeface, and whether to credit the Gemini mascot studies differently. Original files `xed7-black.png` and `xed7-logo.svg` were not in the upload.
+- [ ] Arc Story Design: client permission, final colour values and type. The proof sheet was left out because it has sample names and numbers.
+- [ ] SIVA Robotics & Automation and Bytenora: materials if you want full cases. They're short credits for now.
 
-## Tech
-### Humanoid Facial Robot (`humanoid-robot`)
-- [ ] Problem statement, your personal contribution (and confirmed team responsibilities), outcome.
-- [ ] How the Jetson Nano and Raspberry Pi Pico divided the work (architecture).
-- [ ] Constraints, key decisions, lessons.
-- [ ] Real photos or demo video with permission, captions and credits (shown separately from the drawn “Interactive illustration”).
-- [ ] Year, collaborators, any repository or demo links.
-
-### Daetal (`daetal`)
-- [ ] Your role, status (concept or built?), year.
-- [ ] The journey from saving a link to finding it again: screens or a short flow.
-- [ ] Links if public.
-
-### Citizen Inquiry Assistant (`citizen-inquiry`)
-- [ ] Role, status, year, context (only public, non-sensitive details).
-- [ ] Diagram or screens; what “routing to staff” looks like.
-
-### Finwoven (`finwoven`)
-- [ ] Role, status, year; screens or diagram.
-
-## Branding
-### xed7 (`xed7`)
-- [ ] Approved wordmark and mascot files (SVG/PNG).
-- [ ] Sketches, identity sheet (colour, type), applications (tees, tags).
-- [ ] Brief, reasoning, credits, permission to show.
-- [ ] Confirm the orange and ink palette used for the case page.
-
-### Arc Story Design (`arc-story-design`)
-- [ ] The brief, both visual directions, applications, credits.
-- [ ] Confirm the palette used for the case page.
-
-## Side quests
-### Sonderfolk (`sonderfolk`)
-- [ ] Video files or embeds, captions/transcripts, story notes, credits.
-### Before the Basket (`before-the-basket`)
-- [ ] Video files or embeds, captions/transcripts, credits.
-### Malayalam poetry book illustration (`illustration`)
-- [ ] Approved spreads, book title, author/publisher credits and permission.
+## Media
+- [ ] Sonderfolk: the Pakkanar video file (`Pakkanar-v2.mp4`) and cover, plus voice, music and tool credits. The page links to Instagram until then.
+- [ ] Orion: description from Claude, when ready. Left off the site.
+- [ ] DRDO CAIR swarm work: optional, left off. The PSO plot could be shown if you confirm it's cleared.
 
 ## Mini Sruthi
-- [ ] Approve or rewrite each project's `chatAnswer` and set `chatApproved`.
-- [ ] Decide whether to connect a hosted AI, which provider, and the privacy wording.
+- [ ] Tick which chat answers you approve. They're all in the project JSON files as `chatAnswer`.

@@ -5,6 +5,7 @@ import { useStation } from '../lib/station'
 import type { StationId } from '../lib/stations'
 import { Rain } from './Rain'
 import { Tuner } from './Tuner'
+import { site } from '../content'
 import s from './StudioScene.module.css'
 
 /** Window lights in kochi.png image coordinates (percent). */
@@ -88,7 +89,8 @@ export function StudioScene() {
             Sruthi FM
           </h1>
           <p className={s.name}>Sruthi Biju</p>
-          <p className={s.line}>I build robots and AI tools, and design brand identities.</p>
+          <p className={s.line}>{site.tagline}</p>
+          <p className={s.support}>{site.supporting}</p>
           <div className={s.stations}>
             <Link to="/tech" className="btn" onClick={() => tune('tech')} onMouseEnter={() => setPreview('tech')} onMouseLeave={() => setPreview(null)} onFocus={() => setPreview('tech')} onBlur={() => setPreview(null)}>
               <span className="mono">01</span> Tech

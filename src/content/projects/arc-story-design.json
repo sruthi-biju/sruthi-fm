@@ -3,17 +3,26 @@
   "category": "branding",
   "order": 2,
   "title": "Arc Story Design",
-  "kind": "Identity for architecture and photography",
-  "summary": "Identity work for architecture and photography, showing how two visual directions treat the same brief.",
-  "tags": ["branding", "architecture", "photography", "identity"],
-  "focus": ["One brief", "Two visual directions"],
-  "theme": { "bg": "#F4F1FF", "ink": "#1E2A78", "paper": "#FFFFFF", "accent": "#7A6CF0", "font": "sans" },
-  "sections": [
-    { "id": "sketch", "label": "Sketch", "plates": ["The brief", "Early explorations"] },
-    { "id": "identity", "label": "Identity", "plates": ["Direction A", "Direction B"] },
-    { "id": "in-use", "label": "In use", "plates": ["Applications"] }
+  "kind": "Identity for an architecture and photography studio, 2026",
+  "summary": "The mark needs to sit comfortably on a measured drawing and leave a photograph room to speak.",
+  "tags": ["branding", "architecture", "photography", "identity", "monogram"],
+  "year": "2026",
+  "focus": [
+    "Direction A, draw the building. Treat the monogram as a small architectural drawing. Fine lines, squared grids and a sweep of oxide carry the language of a plan into business cards and stationery.",
+    "Direction B, frame the photograph. Lead with light and texture. A quiet slate margin, generous space and a small pale mark let the eye go to the building first."
   ],
-  "chatAnswer": "Arc Story Design is identity work for architecture and photography that compares two visual directions for one brief.",
+  "challenge": "A shared monogram holds the identity together. On the drawing side it acts like a project stamp. On the photography side it becomes a signature in the margin.",
+  "decisions": ["The palette is Ink, Chalk, Oxide and Slate.", "A fine geometric wordmark pairs with legible sans-serif body copy."],
+  "theme": { "bg": "#F1E6D6", "ink": "#191714", "paper": "#FFFFFF", "accent": "#AD3416", "font": "sans" },
+  "sections": [
+    { "id": "identity", "label": "Identity", "plates": ["The monogram in four colours"] },
+    { "id": "in-use", "label": "In use", "plates": ["Materials board"] }
+  ],
+  "media": [
+    { "src": "/work/arc-story-design/logo-colours.webp", "alt": "The Arc Story Design monogram and wordmark in line style, shown on ink, chalk, oxide and slate backgrounds.", "caption": "The monogram in four colours", "width": 1189, "height": 655 },
+    { "src": "/work/arc-story-design/materials.webp", "alt": "Material samples of travertine, walnut and lime plaster with small Arc Story Design labels, an oxide box and a material list card.", "caption": "Materials board", "credit": "Rendered mockup.", "width": 756, "height": 412 }
+  ],
+  "chatAnswer": "Arc Story Design brings architecture and photography together. One direction borrows from measured drawings and the other gives the photographs more space.",
   "approved": false,
   "chatApproved": false
 }

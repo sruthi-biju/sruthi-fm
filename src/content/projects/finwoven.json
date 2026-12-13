@@ -1,13 +1,17 @@
 {
   "slug": "finwoven",
   "category": "tech",
-  "order": 4,
+  "order": 3,
   "title": "Finwoven",
-  "kind": "Finance records concept",
-  "summary": "A concept for organizing investment records and tracing how financial information changes over time.",
-  "tags": ["software", "finance", "data", "concept"],
-  "focus": ["Organize investment records", "Trace changes over time"],
-  "chatAnswer": "Finwoven is a concept for organizing investment records and tracing how financial information changes over time.",
+  "kind": "Banking records prototype",
+  "summary": "A banking prototype that connects customer records and lets a reviewer trace how the information changed. The demo uses synthetic data.",
+  "tags": ["Python", "FastAPI", "PostgreSQL", "Neo4j", "React", "TypeScript", "graph", "finance"],
+  "howItWorks": "Start with a customer overview. Open a record, flag a discrepancy and submit a correction for review. Follow the correction through the audit history.",
+  "decisions": ["A correction can arrive weeks after the original event. The graph tracks both when something happened and when the system learned about it, so a reviewer can reconstruct what was known on a particular date."],
+  "tools": ["Python", "FastAPI", "PostgreSQL", "Neo4j", "React", "TypeScript"],
+  "toolsNote": "PostgreSQL holds the source records. Neo4j represents their relationships.",
+  "links": [{ "label": "View the repository", "href": "https://github.com/sruthi-biju/Finwoven" }],
+  "chatAnswer": "Finwoven shows how a change to a banking record affects the wider customer view. It keeps the original timeline and the correction history.",
   "approved": false,
   "chatApproved": false
 }

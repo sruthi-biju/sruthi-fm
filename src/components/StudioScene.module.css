@@ -175,3 +175,7 @@
 @media (max-width: 360px) {
   .studio .tea { display: none; }
 }
+
+.support { margin: -6px 0 18px; max-width: 44ch; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+@media (max-width: 760px) { .support { display: none; } }
+@media (max-height: 760px) and (min-width: 761px) { .support { display: none; } }

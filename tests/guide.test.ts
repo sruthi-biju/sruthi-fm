@@ -1,26 +1,35 @@
 import { describe, expect, it } from 'vitest'
-import { localAnswer, SUGGESTIONS } from '../src/lib/localGuide'
+import { localAnswer, MISSING, SUGGESTIONS } from '../src/lib/localGuide'
 import humanoid from '../src/content/projects/humanoid-robot.json'
 import xed7 from '../src/content/projects/xed7.json'
 import arc from '../src/content/projects/arc-story-design.json'
+import finwoven from '../src/content/projects/finwoven.json'
+import atlas from '../src/content/projects/career-atlas.json'
+import hintboxd from '../src/content/projects/hintboxd.json'
 import type { Project } from '../src/content/types'
 
-const projects = [humanoid, xed7, arc] as Project[]
+const projects = [humanoid, xed7, arc, finwoven, atlas, hintboxd] as Project[]
 
 describe('local guide', () => {
-  it('answers the three suggested questions with internal links', () => {
-    const [robot, brand, reach] = SUGGESTIONS.map((q) => localAnswer(q, projects))
-    expect(robot.links[0].href).toBe('/tech/humanoid-robot')
-    expect(robot.answer).toMatch(/track a face and blink/)
-    expect(brand.links.map((l) => l.href)).toContain('/branding')
-    expect(reach.links[0].href).toBe('/contact')
+  it('answers the three suggested questions with the right project', () => {
+    const [fin, map, fox] = SUGGESTIONS.map((q) => localAnswer(q, projects))
+    expect(fin.links[0].href).toBe('/tech/finwoven')
+    expect(fin.answer).toMatch(/correction history/)
+    expect(map.links[0].href).toBe('/tech/career-atlas')
+    expect(map.answer).toMatch(/search, a mouse/)
+    expect(fox.links[0].href).toBe('/branding/xed7')
+  })
+  it('finds a project from a keyword alone', () => {
+    expect(localAnswer('does the robot blink?', projects).links[0].href).toBe('/tech/humanoid-robot')
+    expect(localAnswer('the gift quiz app', projects).links[0].href).toBe('/tech/hintboxd')
   })
   it('does not treat "email" as an AI question', () => {
     expect(localAnswer('what is your email?', projects).links[0].href).toBe('/contact')
   })
-  it('offers the index and contact for unknown questions', () => {
+  it('uses the approved missing-answer copy for unknown questions', () => {
     const a = localAnswer('what is your favourite pizza', projects)
     expect(a.matched).toBe(false)
+    expect(a.answer).toBe(MISSING)
     expect(a.links.map((l) => l.href)).toEqual(['/work', '/contact'])
   })
 })

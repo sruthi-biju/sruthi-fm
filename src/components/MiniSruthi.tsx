@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { projects, site } from '../content'
 import { ask, AskError } from '../lib/askClient'
-import { localAnswer, SUGGESTIONS, type GuideLink } from '../lib/localGuide'
+import { localAnswer, OPENING, SUGGESTIONS, type GuideLink } from '../lib/localGuide'
 import { useStation } from '../lib/station'
 import { Icon } from './Icon'
 import s from './MiniSruthi.module.css'
@@ -158,7 +158,7 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
         {!consented ? (
           <div className={s.consent}>
             <h3>Before we chat</h3>
-            <p>Your questions are sent to a third-party AI service to write an answer. It only knows Sruthi’s published project notes. Please don’t share personal details. Nothing is stored after you close this tab.</p>
+            <p>If you continue, your question and relevant public portfolio text will be sent to an AI provider to generate a reply. Please leave out private details. You can use saved answers instead.</p>
             <div className={s.row}>
               <button type="button" className="btn" onClick={() => { sessionStorage.setItem('sfm-ai-ok', '1'); setConsented(true) }}>Continue</button>
               <Link to="/work" className="btn ghost">Browse work instead</Link>
@@ -168,7 +168,7 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
           <>
             <ol className={s.log} ref={list} aria-live="polite" aria-relevant="additions">
               <li className={s.mini}>
-                <p>Hi! I’m Mini Sruthi. {connected ? 'Ask me about Sruthi’s work.' : 'I have saved answers about Sruthi’s work. What would you like to know?'}</p>
+                <p>{OPENING}</p>
               </li>
               {msgs.map((m) => (
                 <li key={m.id} className={m.from === 'you' ? s.you : s.mini} data-error={m.error || undefined}>
@@ -214,7 +214,7 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
               <button type="submit" className={s.send} disabled={waiting || !text.trim()}><Icon name="send" /><span className="visually-hidden">Send</span></button>
             </form>
             <div className={s.foot}>
-              <span>{text.length > MAX - 60 ? `${MAX - text.length} characters left` : 'Answers come from Sruthi’s published notes.'}</span>
+              <span>{text.length > MAX - 60 ? `${MAX - text.length} characters left` : connected ? 'Answers come from Sruthi’s published notes.' : 'This guide matches your question to saved project answers in your browser. It does not send your message to an AI provider. Clear the conversation to remove it from this tab.'}</span>
               {msgs.length > 0 && <button type="button" onClick={clear}>Clear conversation</button>}
             </div>
           </>

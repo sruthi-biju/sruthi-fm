@@ -7,7 +7,7 @@ import { useStation } from '../lib/station'
 import s from './HomePage.module.css'
 
 export default function HomePage() {
-  useMeta('', `${site.owner} builds robots and AI tools and designs brand identities. Tune into Tech or Branding.`)
+  useMeta('', `${site.owner}, AI engineer. ${site.tagline} Tune into Tech or Branding.`)
   const { tune } = useStation()
   const featured = [byCategory('tech')[0], byCategory('branding')[0]].filter(Boolean)
   return (

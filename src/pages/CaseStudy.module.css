@@ -16,3 +16,18 @@
 .tools { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .end { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin-top: 56px; padding-top: 24px; border-top: 3px solid var(--line); }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+.linkRow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.prose { max-width: 68ch; font-size: 1.08rem; }
+.prose small { color: var(--muted); }
+.steps { max-width: 68ch; display: grid; gap: 8px; padding-left: 1.4em; font-size: 1.05rem; }
+.steps li::marker { color: var(--coral); font-family: var(--font-mono); }
+.decision { max-width: 68ch; font-size: 1.08rem; border-left: 5px solid var(--coral); padding: 4px 0 4px 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.shot { margin: 0; display: grid; gap: 8px; }
+.shot img, .shot video { width: 100%; height: auto; display: block; border: 3px solid #000; box-shadow: 5px 5px 0 #000; background: #000; }
+.shot[data-tall] img, .shot[data-tall] video { max-height: 560px; width: auto; max-width: 100%; justify-self: center; object-fit: contain; }
+.shot figcaption { color: var(--muted); font-size: 0.98rem; }
+.label { display: inline-block; font: 0.95rem/1 var(--font-mono); color: var(--ink); background: var(--yellow); padding: 3px 6px; margin-right: 4px; }
+.credits { columns: 2 260px; gap: 28px; padding-left: 1.2em; color: var(--paper); }
+.credits li { margin-bottom: 6px; break-inside: avoid; }

@@ -36,8 +36,8 @@ export default function QuestPlayer() {
           ) : (
             <div className={s.textEntry}>
               <span className={s.ch}>CH {String(p.order).padStart(2, '0')} · {p.kind}</span>
-              <p className={s.big}>{p.summary}</p>
-              <p className={s.small}>No media on this channel yet. The {p.kind.toLowerCase()} will play here once it’s approved for the site.</p>
+              <p className={s.big}>{p.featured?.split(' · ')[0] ?? p.summary}</p>
+              <p className={s.small}>{p.links?.[0] ? <a href={p.links[0].href} rel="noopener" target="_blank">Watch the reel on Instagram</a> : `No media on this channel yet.`}</p>
             </div>
           )}
         </div>
@@ -45,11 +45,14 @@ export default function QuestPlayer() {
       </div>
       <section id="notes" className={s.notes}>
         <h2>Story notes</h2>
-        <p className="prose">{p.summary}</p>
-        {!p.approved && <p className="draft-note">Draft preview. Story notes, credits and captions are waiting on Sruthi’s final copy.</p>}
+        {p.featured && <p className={s.featured}>{p.featured}</p>}
+        <p className="prose">{p.challenge ?? p.summary}</p>
+        {p.endCard && <p className={s.endCard}><span>End card</span>{p.endCard}</p>}
+        {p.links && <p>{p.links.map((l) => <a key={l.href} href={l.href} className="btn small" rel="noopener" target="_blank">{l.label} <Icon name="arrow" size={14} /></a>)}</p>}
+        {!p.approved && <p className="draft-note">Draft preview. Sruthi is still confirming credits for this page.</p>}
       </section>
       {p.credits && <section id="credits" className={s.notes}><h2>Credits</h2><ul>{p.credits.map((c) => <li key={c}>{c}</li>)}</ul></section>}
-      {p.transcript && <section id="transcript" className={s.notes}><h2>Transcript</h2><p className="prose">{p.transcript}</p></section>}
+      {p.transcript && <section id="transcript" className={s.notes}><h2>Transcript</h2>{p.transcript.split('\n\n').map((t) => <p key={t.slice(0, 24)} className="prose">{t}</p>)}</section>}
       <nav className={s.end} aria-label="More side quests">
         <Link to="/side-quests" className="btn ghost"><Icon name="back" /> All side quests</Link>
         {next && <Link to={projectPath(next)} className="btn">Next: {next.shortTitle ?? next.title} <Icon name="arrow" /></Link>}
