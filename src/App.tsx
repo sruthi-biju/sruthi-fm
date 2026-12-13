@@ -13,6 +13,7 @@ const QuestPlayer = lazy(() => import('./pages/QuestPlayer'))
 const DeadAirPage = lazy(() => import('./pages/DeadAirPage'))
 const PixelGardenPage = lazy(() => import('./pages/PixelGardenPage'))
 const About = lazy(() => import('./pages/About'))
+const MemoryLane = lazy(() => import('./pages/MemoryLane'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
       { path: '/side-quests/pixel-garden', element: l(<PixelGardenPage />) },
       { path: '/side-quests/:slug', element: l(<QuestPlayer />) },
       { path: '/about', element: l(<About />) },
+      { path: '/about/walk', element: l(<MemoryLane />) },
       { path: '/contact', element: l(<Contact />) },
       { path: '*', element: l(<NotFound />) },
     ],

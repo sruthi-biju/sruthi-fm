@@ -1,0 +1,35 @@
+import { site } from './index'
+
+export interface Story {
+  /** Permanent ID, shared by the profile post and its shop on the walk. */
+  id: string
+  when: string
+  title: string
+  caption: string
+  tag: string
+  image: string
+  /** true for a real photo, false for an illustration. */
+  photo: boolean
+  alt: string
+  shop?: { name: string; slot: number }
+  link?: { label: string; href: string }
+}
+
+const T = Object.fromEntries(site.timeline.map((t) => [t.label, t]))
+const from = (label: string) => ({ when: T[label].when, title: T[label].label, caption: T[label].detail })
+
+/** Newest first, like a feed. Shops run in walking order (slot 0 is the first shop on the street). */
+export const stories: Story[] = [
+  { id: 'ai-engineering', ...from('AI engineering'), tag: 'AI lab', image: '/art/sruthi-photo.webp', photo: true, alt: 'Sruthi smiling beside a glowing AI Lab sign', shop: { name: 'AI Arcade', slot: 7 }, link: { label: 'See the tech work', href: '/tech' } },
+  { id: 'joining-tcs', ...from('Joining TCS'), tag: 'First day', image: '/lane/first-day.webp', photo: false, alt: 'Illustration of Sruthi holding up a new office badge in a bright lobby', shop: { name: 'First Fit', slot: 6 } },
+  { id: 'graduation', ...from('Graduation'), tag: 'Grad', image: '/lane/graduation.webp', photo: false, alt: 'Illustration of Sruthi in a graduation gown and cap holding a scroll at sunset', shop: { name: 'Photo Studio', slot: 5 } },
+  { id: 'drdo-cair', ...from('DRDO CAIR'), tag: 'Bengaluru', image: '/lane/sim-lab.webp', photo: false, alt: 'Illustration of Sruthi at a desk of screens showing swarms of moving points', shop: { name: 'Travel Desk', slot: 4 } },
+  { id: 'design-leadership', ...from('Design leadership'), tag: 'Design', image: '/lane/design.webp', photo: false, alt: 'Illustration of Sruthi drawing a sunset backwater scene on a tablet', shop: { name: 'Print House', slot: 3 }, link: { label: 'See the branding work', href: '/branding' } },
+  { id: 'humanoid-face', ...from('A face that responds'), tag: 'Robots', image: '/lane/robot.webp', photo: false, alt: 'Illustration of Sruthi resting her chin on her hands beside a white robot head', shop: { name: 'Robot Repair', slot: 2 }, link: { label: 'Open the robot project', href: '/tech/humanoid-robot' } },
+  { id: 'community', ...from('Community work'), tag: 'IEEE', image: '/lane/community.webp', photo: false, alt: 'Illustration of Sruthi speaking into a microphone on a lit stage', shop: { name: 'Chaya Club', slot: 1 } },
+  { id: 'asiet', ...from('Robotics at ASIET'), tag: 'College', image: '/lane/circuit.webp', photo: false, alt: 'Illustration of Sruthi soldering LEDs on a breadboard', shop: { name: 'Circuit Shop', slot: 0 } },
+  { id: 'after-hours', when: 'Kochi · 88.4 FM', title: 'After hours', caption: 'If my portfolio had a window, this would be the view. A rooftop, a mic and the lights across the water. Welcome to my corner of Kochi.', tag: 'On air', image: '/lane/rooftop.webp', photo: false, alt: 'Illustration of Sruthi at a rooftop radio desk at night, with Chinese fishing nets across the water' },
+]
+
+export const shops = stories.filter((s) => s.shop).sort((a, b) => a.shop!.slot - b.shop!.slot)
+export const findStory = (id?: string | null) => stories.find((s) => s.id === id)

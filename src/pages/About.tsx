@@ -1,83 +1,126 @@
-import '@fontsource/caveat/600.css'
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { PixelPlant } from '../components/PixelPlant'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Icon } from '../components/Icon'
+import { StoryViewer } from '../components/StoryViewer'
 import { site } from '../content'
+import { stories } from '../content/lane'
 import { useMeta } from '../lib/useMeta'
-import { useStation } from '../lib/station'
 import s from './About.module.css'
+
+const SEEN = 'sfm-seen-stories'
+const readSeen = () => { try { return new Set<string>(JSON.parse(localStorage.getItem(SEEN) ?? '[]')) } catch { return new Set<string>() } }
 
 export default function About() {
   useMeta('About', site.shortBio)
-  const [face, setFace] = useState<'smile' | 'cheer'>('smile')
-  const { play } = useStation()
-  const track = useRef<HTMLOListElement>(null)
-  const [reached, setReached] = useState(0)
+  const [params, setParams] = useSearchParams()
+  const [tab, setTab] = useState<'posts' | 'timeline'>(params.get('view') === 'timeline' ? 'timeline' : 'posts')
+  const [more, setMore] = useState(false)
+  const [seen, setSeen] = useState(readSeen)
+  const [story, setStory] = useState<number | null>(null)
+  const postId = params.get('post')
+  const postIndex = stories.findIndex((x) => x.id === postId)
+  // Highlights play oldest-first, like walking the street; the rooftop welcome goes first.
+  const reel = [stories[stories.length - 1], ...stories.slice(0, -1).reverse()]
 
-  // The metro train rides down the timeline as each stop scrolls into view.
   useEffect(() => {
-    const el = track.current
-    if (!el || typeof IntersectionObserver === 'undefined') { setReached(site.timeline.length - 1); return }
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setReached((r) => Math.max(r, Number((e.target as HTMLElement).dataset.i)))
-    }, { rootMargin: '0px 0px -35% 0px' })
-    el.querySelectorAll('li').forEach((li) => io.observe(li))
-    return () => io.disconnect()
-  }, [])
+    if (story === null) return
+    const id = reel[story].id
+    setSeen((prev) => {
+      if (prev.has(id)) return prev
+      const n = new Set(prev).add(id)
+      try { localStorage.setItem(SEEN, JSON.stringify([...n])) } catch { /* private mode */ }
+      return n
+    })
+  }, [story]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const openPost = (id: string | null) => {
+    const p = new URLSearchParams(params)
+    if (id) p.set('post', id)
+    else p.delete('post')
+    setParams(p, { replace: !!postId && !!id })
+  }
 
   return (
     <div className={`page ${s.page}`}>
       <div className="night-bg" />
-      <div className={s.grid}>
-        <figure className={s.portrait}>
-          <button type="button" className={s.faceBtn} onClick={() => { setFace((f) => (f === 'smile' ? 'cheer' : 'smile')); play('soft') }} aria-label="Say hi to pixel Sruthi">
-            <img className="sprite" src={`/art/${face}.webp`} alt="Pixel portrait of Sruthi in lavender glasses, star headphones and a brown dress" width={512} height={512} />
-          </button>
-          <figcaption>Tap to say hi.</figcaption>
-          <figure className={s.polaroid}>
-            <img src="/art/sruthi-photo.webp" alt="Photo of Sruthi smiling, in glasses and a black jacket, beside a glowing AI Lab sign" width={700} height={1050} loading="lazy" />
-            <figcaption>The real one.</figcaption>
-          </figure>
-        </figure>
-        <div className={s.text}>
-          <h1 className={s.badge}>About Sruthi</h1>
-          <p className={s.role}>AI engineer with roots in robotics</p>
-          <p className={s.intro}>{site.aboutIntro}</p>
-          {site.about.map((p) => <p key={p.slice(0, 20)} className={s.para}>{p}</p>)}
-          <ul className={s.socials} aria-label="Elsewhere">
-            {site.socials.map((l) => <li key={l.href}><a href={l.href} rel="noopener me" target="_blank">{l.label}</a></li>)}
-          </ul>
-          <div className={s.links}>
-            <Link to="/tech" className="btn small teal">01 Tech</Link>
-            <Link to="/branding" className="btn small">02 Branding</Link>
-            <Link to="/side-quests" className="btn small ghost">Side quests</Link>
+      <header className={s.profile}>
+        <button type="button" className={s.avatarRing} onClick={() => setStory(0)} aria-label="Play Sruthi’s story highlights">
+          <img src="/lane/me.webp" alt="Pixel Sruthi with headphones, glasses and a peace sign" width={360} height={360} />
+        </button>
+        <div className={s.info}>
+          <div className={s.nameRow}>
+            <h1 className={s.handle}>sruthi.biju <span aria-hidden="true">✦</span></h1>
+            <Link to="/contact" className="btn small">Message</Link>
+            <Link to="/about/walk" className="btn small teal">Walk my timeline <Icon name="arrow" size={14} /></Link>
           </div>
+          <ul className={s.stats} aria-label="Profile stats">
+            <li><strong>{stories.length}</strong> posts</li>
+            <li><strong>8</strong> shops on the walk</li>
+            <li><strong>88.4</strong> FM</li>
+          </ul>
+          <p className={s.realName}><strong>{site.owner}</strong> · AI engineer · Kochi, Kerala</p>
+          <p className={s.bio}>{site.tagline}<br />{site.aboutIntro}</p>
+          {more && site.about.map((p) => <p key={p.slice(0, 24)} className={s.bio}>{p}</p>)}
+          <button type="button" className={s.more} aria-expanded={more} onClick={() => setMore((m) => !m)}>{more ? 'Less' : 'More about me'}</button>
+          <p className={s.links}>
+            {site.socials.map((l) => <a key={l.href} href={l.href} rel="noopener me" target="_blank">{l.label}</a>)}
+          </p>
         </div>
+      </header>
+
+      <nav className={s.highlights} aria-label="Story highlights">
+        {reel.map((x, i) => (
+          <button key={x.id} type="button" onClick={() => setStory(i)} data-seen={seen.has(x.id) || undefined}>
+            <span className={s.ring}><img src={x.image} alt="" loading="lazy" /></span>
+            <span className={s.hlLabel}>{x.tag}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className={s.tabs} role="tablist" aria-label="Profile views">
+        <button role="tab" type="button" aria-selected={tab === 'posts'} onClick={() => setTab('posts')}><span aria-hidden="true">▦</span> Posts</button>
+        <button role="tab" type="button" aria-selected={tab === 'timeline'} onClick={() => setTab('timeline')}><span aria-hidden="true">☰</span> Timeline</button>
       </div>
-      <section className={s.line} aria-labelledby="ms">
-        <h2 id="ms">How I got here</h2>
-        <div className={s.lineGrid}>
-          <ol className={s.track} ref={track} style={{ ['--n' as string]: site.timeline.length, ['--at' as string]: reached }}>
-            {site.timeline.map((m, i) => (
-              <li key={m.label} data-i={i} data-on={i <= reached || undefined}>
-                <span className={s.stop} aria-hidden="true" />
-                <span className={s.when}>{m.when}</span>
-                <strong>{m.label}</strong>
-                <small>{m.detail}</small>
-              </li>
-            ))}
-            <img className={`sprite ${s.train}`} src="/art/metro.webp" alt="" width={512} height={512} loading="lazy" aria-hidden="true" />
-          </ol>
-          <aside className={s.garden}>
-            <PixelPlant kind="cherry" wind="breeze" dir={1} seed={11} />
-            <p>Shake the tree. There are <Link to="/side-quests/pixel-garden">more in the garden</Link>.</p>
-          </aside>
-        </div>
-      </section>
+
+      {tab === 'posts' ? (
+        <ul className={s.grid} role="tabpanel" aria-label="Posts">
+          {stories.map((x) => (
+            <li key={x.id}>
+              <button type="button" className={s.tile} onClick={() => openPost(x.id)} aria-label={`${x.title}, ${x.when}`}>
+                <img src={x.image} alt={x.alt} loading="lazy" />
+                {x.photo && <span className={s.photoTag}>Photo</span>}
+                <span className={s.hover}><strong>{x.title}</strong><small>{x.when}</small></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ol className={s.timeline} role="tabpanel" aria-label="Timeline">
+          {stories.filter((x) => x.shop).map((x) => (
+            <li key={x.id}>
+              <img src={x.image} alt="" loading="lazy" />
+              <div>
+                <span className={s.when}>{x.when}</span>
+                <strong>{x.title}</strong>
+                <p>{x.caption}</p>
+                <button type="button" className={s.more} onClick={() => openPost(x.id)}>Open post</button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
       <section className={s.cta}>
         <p>{site.cta}</p>
         <Link to="/contact" className="btn">Get in touch</Link>
       </section>
+
+      {postIndex >= 0 && (
+        <StoryViewer list={stories} index={postIndex} mode="post" onIndex={(i) => openPost(stories[i].id)} onClose={() => openPost(null)} />
+      )}
+      {story !== null && (
+        <StoryViewer list={reel} index={story} mode="story" onIndex={setStory} onClose={() => setStory(null)} />
+      )}
     </div>
   )
 }

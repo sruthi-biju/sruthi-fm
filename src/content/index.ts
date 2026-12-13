@@ -73,7 +73,7 @@ export const site = {
 /** Every route the guide and server adapter may link to. */
 export function knownRoutes(): string[] {
   return [
-    '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/contact',
+    '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/about/walk', '/contact',
     ...projects.map(projectPath),
   ]
 }

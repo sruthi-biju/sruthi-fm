@@ -6,7 +6,7 @@ import fs from 'node:fs'
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173'
 const CHROME = process.env.CHROME_PATH ?? '/usr/bin/google-chrome'
 const SHOTS = process.argv.includes('--shots')
-const ROUTES = ['/', '/work', '/tech', '/tech/humanoid-robot', '/tech/daetal', '/tech/career-atlas', '/tech/hintboxd', '/branding', '/branding/xed7', '/branding/arc-story-design', '/branding/siva-robotics', '/branding/bytenora', '/side-quests', '/side-quests/sonderfolk', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/contact', '/nope', '/?ask=1']
+const ROUTES = ['/', '/work', '/tech', '/tech/humanoid-robot', '/tech/daetal', '/tech/career-atlas', '/tech/hintboxd', '/branding', '/branding/xed7', '/branding/arc-story-design', '/branding/siva-robotics', '/branding/bytenora', '/side-quests', '/side-quests/sonderfolk', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/about/walk', '/contact', '/nope', '/?ask=1']
 const SIZES = [[1440, 900], [768, 1024], [390, 844], [320, 568], [844, 390]]
 const results = []
 const fail = (m) => { results.push('FAIL ' + m); console.log('FAIL', m) }

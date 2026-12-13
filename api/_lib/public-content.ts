@@ -22,6 +22,6 @@ export const chatContext = all
   .map((p) => ({ slug: p.slug, title: p.title, path: `/${p.category}/${p.slug}`, summary: p.summary, note: p.chatAnswer }))
 
 export const siteRoutes = new Set([
-  '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/contact',
+  '/', '/work', '/tech', '/branding', '/side-quests', '/side-quests/dead-air', '/side-quests/pixel-garden', '/about', '/about/walk', '/contact',
   ...publishedProjects.map((p) => `/${p.category}/${p.slug}`),
 ])
