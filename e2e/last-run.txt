@@ -1,0 +1,17 @@
+ok   1440x900 all routes load without console errors
+ok   768x1024 all routes load without console errors
+ok   390x844 all routes load without console errors
+ok   320x568 all routes load without console errors
+ok   844x390 all routes load without console errors
+ok   home → Tech → robot case in two clicks, distinct title
+ok   home → Branding → xed7 in two clicks
+ok   tuner: arrows + Enter tune to Branding
+ok   zero results message shows
+ok   query survives Back
+ok   Mini Sruthi answers a suggested question locally
+ok   Close removes only ask param and returns focus
+ok   game: arrows + S restore first signal
+ok   game: completion shows ON AIR with Back to studio and Replay
+ok   game: replay resets
+ok   game: Escape exits
+ok   typing in forms unaffected

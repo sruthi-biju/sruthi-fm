@@ -1,0 +1,8 @@
+.page { min-height: 70vh; display: grid; align-content: center; position: relative; overflow: hidden; }
+.box { max-width: 640px; }
+.code { font: 1.6rem/1 var(--font-mono); color: var(--coral); }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.walk { position: relative; height: 140px; margin-top: 40px; border-bottom: 4px solid var(--teal); }
+.walk img { position: absolute; bottom: 0; width: 130px; left: 10%; }
+.walk[data-animate] img { animation: stroll 12s linear infinite; }
+@keyframes stroll { from { left: -10%; } to { left: 100%; } }

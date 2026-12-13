@@ -1,0 +1,19 @@
+{
+  "slug": "arc-story-design",
+  "category": "branding",
+  "order": 2,
+  "title": "Arc Story Design",
+  "kind": "Identity for architecture and photography",
+  "summary": "Identity work for architecture and photography, showing how two visual directions treat the same brief.",
+  "tags": ["branding", "architecture", "photography", "identity"],
+  "focus": ["One brief", "Two visual directions"],
+  "theme": { "bg": "#F4F1FF", "ink": "#1E2A78", "paper": "#FFFFFF", "accent": "#7A6CF0", "font": "sans" },
+  "sections": [
+    { "id": "sketch", "label": "Sketch", "plates": ["The brief", "Early explorations"] },
+    { "id": "identity", "label": "Identity", "plates": ["Direction A", "Direction B"] },
+    { "id": "in-use", "label": "In use", "plates": ["Applications"] }
+  ],
+  "chatAnswer": "Arc Story Design is identity work for architecture and photography that compares two visual directions for one brief.",
+  "approved": false,
+  "chatApproved": false
+}

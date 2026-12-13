@@ -1,0 +1,13 @@
+{
+  "slug": "sonderfolk",
+  "category": "side-quests",
+  "order": 1,
+  "title": "Sonderfolk",
+  "kind": "Animated stories",
+  "icon": "film",
+  "summary": "Short animated stories drawn from folklore and everyday moments.",
+  "tags": ["animation", "storytelling", "folklore"],
+  "chatAnswer": "Sonderfolk is a set of short animated stories drawn from folklore and everyday moments.",
+  "approved": false,
+  "chatApproved": false
+}

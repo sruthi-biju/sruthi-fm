@@ -1,0 +1,27 @@
+.game { max-width: 1060px; margin: 0 auto; padding: clamp(14px, 3vw, 32px) clamp(10px, 3vw, 32px) 56px; color: var(--teal); }
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bar { flex: 1; height: 3px; background: var(--teal); min-width: 20px; }
+.title { margin: 0; font: 700 clamp(1.8rem, 5vw, 3rem)/1 var(--font-mono); color: var(--teal); letter-spacing: 0.04em; text-shadow: 0 0 12px rgb(118 255 224 / 0.5); }
+.exit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 2px solid var(--coral); color: var(--coral); text-decoration: none; font: 1.25rem/1 var(--font-mono); }
+.exit:hover { background: var(--coral); color: var(--ink); }
+.frame { margin-top: 14px; border: 3px solid var(--teal); padding: 6px; background: #0c0a24; box-shadow: 0 0 0 3px #0c0a24, 0 0 24px rgb(118 255 224 / 0.18); }
+.canvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+.status { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; border: 3px solid var(--teal); border-top: 0; padding: 10px 14px; background: #0c0a24; }
+.msg { margin: 0; font: 1.35rem/1.25 var(--font-mono); color: var(--yellow); min-height: 2.5em; }
+.count { margin: 0; font: 1.35rem/1 var(--font-mono); color: var(--teal); white-space: nowrap; }
+.controls { display: grid; grid-template-columns: 72px 1fr 72px auto; gap: 10px; margin-top: 14px; }
+.pad { min-height: 60px; display: grid; place-items: center; background: #1c1745; color: var(--paper); border: 2px solid #5d54a8; cursor: pointer; font: 700 1.3rem/1 var(--font-pixel); }
+.pad:hover { border-color: var(--teal); }
+.pad:active { translate: 2px 2px; }
+.scan { background: var(--coral); color: var(--ink); border-color: var(--coral); }
+.alt { min-height: 60px; padding: 0 16px; background: transparent; border: 2px dashed #5d54a8; color: var(--paper); cursor: pointer; font: 1.2rem/1 var(--font-mono); }
+.alt:disabled { opacity: 0.5; cursor: default; }
+.help { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+.win { margin-top: 18px; padding: 20px; border: 3px solid var(--yellow); background: rgb(255 231 149 / 0.06); color: var(--paper); }
+.win h2 { color: var(--yellow); }
+.winBtns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) {
+  .controls { grid-template-columns: 1fr 1.4fr 1fr; }
+  .alt { grid-column: 1 / -1; }
+  .msg, .count { font-size: 1.15rem; }
+}

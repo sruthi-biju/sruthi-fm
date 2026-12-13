@@ -1,0 +1,12 @@
+.wrap { margin: 0; display: grid; gap: 14px; }
+.stage {
+  position: relative; aspect-ratio: 4 / 3; max-height: 440px; display: grid; place-items: center; overflow: hidden; cursor: crosshair;
+  background: radial-gradient(circle at 50% 45%, #2b2350, #120e2a 70%); border: 3px solid var(--teal); box-shadow: 6px 6px 0 #000;
+}
+.stage:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.face { width: min(60%, 300px); height: auto; image-rendering: pixelated; transition: transform 0.2s steps(3); }
+.target { position: absolute; width: 22px; height: 22px; translate: -50% -50%; border: 3px solid var(--yellow); box-shadow: 0 0 0 2px var(--ink); pointer-events: none; }
+.target::after { content: ''; position: absolute; inset: 6px; background: var(--yellow); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.cap { color: var(--muted); font-size: 0.98rem; max-width: 62ch; }
+.cap strong { color: var(--teal); }

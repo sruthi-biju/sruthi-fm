@@ -1,0 +1,11 @@
+.cover { position: relative; overflow: hidden; background: var(--bg); color: var(--fg); aspect-ratio: 4 / 3; display: grid; place-items: center; container-type: inline-size; }
+.cover[data-size='s'] { aspect-ratio: 16 / 10; }
+.grid {
+  position: absolute; inset: 0; opacity: 0.22;
+  background-image: linear-gradient(var(--ac) 2px, transparent 2px), linear-gradient(90deg, var(--ac) 2px, transparent 2px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(135deg, black, transparent 70%);
+}
+.mark { position: relative; font: 700 32cqw/1 var(--font-pixel); letter-spacing: -0.02em; text-shadow: 0.05em 0.05em 0 var(--ac); }
+.cover[data-size='l'] .mark { font-size: 24cqw; }
+.kind { position: absolute; left: 6%; bottom: 6%; font: 6.5cqw/1 var(--font-mono); color: var(--ac); text-transform: uppercase; letter-spacing: 0.06em; }

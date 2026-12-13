@@ -1,0 +1,14 @@
+{
+  "slug": "illustration",
+  "category": "side-quests",
+  "order": 3,
+  "title": "Malayalam poetry book illustration",
+  "shortTitle": "Illustration",
+  "kind": "Book illustration",
+  "icon": "book",
+  "summary": "Illustrations for a Malayalam poetry book.",
+  "tags": ["illustration", "books", "Malayalam"],
+  "chatAnswer": "Sruthi illustrated a Malayalam poetry book. Approved spreads will appear here.",
+  "approved": false,
+  "chatApproved": false
+}

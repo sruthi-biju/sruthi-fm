@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sruthi FM • Sprite room</title>
+<style>
+body{margin:0 auto;max-width:1050px;background:#100c25;color:#fff3cb;font:16px monospace;padding:16px}img{image-rendering:pixelated}header{position:relative;overflow:hidden;aspect-ratio:16/9;background:url(assets/kochi.png) center/cover}header img{position:absolute}#host{right:1%;bottom:-3%;width:46%}h1{font-size:min(7vw,74px);position:absolute;left:5%;top:3%;text-shadow:3px 4px #ab2857}#walker{width:16%;bottom:34%;animation:move 9s linear infinite} @keyframes move{from{left:0%}to{left:100%}}button{font:inherit;padding:9px 13px;margin:4px;border:0;background:#85f4df;color:#110d28;cursor:pointer}button:hover,button:focus{background:#ffafbc}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}a{color:inherit;text-align:center;background:#211939;padding:6px}main img{display:block;width:100%}
+</style>
+<header><h1>Sruthi FM</h1><img id=walker alt="Walking sprite" src="assets/step1.png"><img id=host alt="Sruthi" src="assets/sruthi.png"></header>
+<p id=controls></p><h2>Sprite gallery</h2><main></main>
+<script>
+let names='sruthi smile blink talk think cheer wave front back side step1 step2 step3 sleep mail robot mic mixer tv gacha capsule tape metro vine tea kochi'.split(' '), frame=0, paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(let name of names){
+let url='assets/'+name+'.png';
+if(names.indexOf(name)<7){let b=document.createElement('button');b.textContent=name;b.onclick=()=>host.src=url;controls.append(b)}
+document.querySelector('main').insertAdjacentHTML('beforeend','<a href="'+url+'"><img alt="" src="'+url+'">'+name+'</a>')}
+let toggle=document.createElement('button');controls.append(toggle);
+function update(){toggle.textContent=paused?'Play walk':'Pause walk';walker.style.animationPlayState=paused?'paused':'running'}
+toggle.onclick=()=>{paused=!paused;update()};update();
+setInterval(()=>{if(!paused)walker.src='assets/step'+[1,2,3,2][++frame%4]+'.png'},150)
+</script>

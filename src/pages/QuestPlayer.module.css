@@ -1,0 +1,21 @@
+.page { max-width: 1100px; }
+.crumb { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font: 1.2rem/1 var(--font-mono); color: var(--teal); text-decoration: none; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.head h1 { margin: 0; border-bottom: 6px solid var(--coral); padding-bottom: 6px; }
+.jump { display: flex; gap: 18px; }
+.jump a { min-height: 44px; display: inline-flex; align-items: center; color: var(--paper); font: 600 1.1rem/1 var(--font-pixel); }
+.tv { display: grid; grid-template-columns: 1fr 90px; gap: 18px; padding: clamp(14px, 3vw, 28px); background: linear-gradient(180deg, #7a4a34, #5a3324); border: 5px solid #2c160f; border-radius: 28px; box-shadow: inset 0 4px 0 #a26a4c, 10px 10px 0 #000; }
+.screen { aspect-ratio: 16 / 9; background: #0b1020; border: 6px solid #1a0f0a; border-radius: 22px / 30px; overflow: hidden; position: relative; display: grid; }
+.screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 4px), radial-gradient(ellipse, transparent 60%, rgb(0 0 0 / 0.45)); }
+.screen video, .screen img { width: 100%; height: 100%; object-fit: contain; }
+.textEntry { padding: clamp(16px, 5%, 48px); align-self: center; color: var(--teal); }
+.ch { font: 1.3rem/1 var(--font-mono); color: var(--yellow); }
+.big { font: 600 clamp(1.3rem, 3vw, 2.2rem)/1.25 var(--font-pixel); color: var(--paper); margin: 12px 0; max-width: 32ch; }
+.small { font-size: 1rem; color: var(--muted); max-width: 52ch; }
+.knobs { display: grid; align-content: start; gap: 14px; justify-items: center; padding-top: 10px; }
+.knobs span { width: 58px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #c9a47a 0 50%, #6b4a33 52%); border: 4px solid #2c160f; }
+.knobs i { width: 64px; height: 6px; background: #2c160f; }
+.notes { margin: 36px 0; }
+.notes h2 { color: var(--yellow); font-size: 1.7rem; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; border-top: 3px solid var(--line); padding-top: 22px; }
+@media (max-width: 640px) { .tv { grid-template-columns: 1fr; border-radius: 18px; } .knobs { display: none; } }

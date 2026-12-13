@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Sruthi FM • Dead Air</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#252454,#090b21 72%);color:#e6eeff;font:16px/1.5 monospace}main{width:min(94vw,960px);padding:18px 0}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:clamp(28px,6vw,58px);margin:0;color:#ffe697;letter-spacing:-.08em}b{color:#6dfce3}canvas{width:100%;display:block;margin:14px 0;border:1px solid #7972bc;cursor:crosshair;image-rendering:pixelated;touch-action:manipulation}button{background:#242347;border:1px solid #938bdc;color:white;padding:12px 18px;font:inherit;cursor:pointer;min-height:46px}button:hover,button:focus-visible{background:#51478f}#scan{background:#ff8eac;color:#14152d;font-weight:bold}small{color:#beb5e9}p{margin:.65em 0}#msg{min-height:3em;color:#ffe89d}footer{margin-top:18px} @media(max-width:560px){button{padding:9px}body{font-size:14px}}
+</style><main><header><h1>Sruthi FM</h1><b id=count></b></header>
+<div>DEAD AIR &nbsp; / &nbsp; Rooftop side quest</div>
+<canvas id=c width=960 height=432 aria-label="Rooftops with three pink signal stars. Walk left and right and scan nearby stars."></canvas>
+<nav><div><button id=l aria-label="Move left">←</button> <button id=r aria-label="Move right">→</button></div><button id=scan>Scan [Space]</button><button id=rain>Pause rain</button></nav>
+<p id=msg role=status>Mini Sruthi calling! Find the three pink stars and scan them to restore my broadcast.</p>
+<footer><small>Tap a rooftop to walk, or use ← and →. Scan within two steps.</small><button id=reset>Replay</button></footer></main>
+<script>
+const el=id=>document.getElementById(id),c=el('c'),g=c.getContext('2d'),stars=[15,39,66],found=new Set(),notes=['Tech recovered! A robot opens one eye and blinks.','Branding recovered! A print slides out of the studio press.','Side quests recovered! A film starts rolling.'],teal='#76ffe0',rose='#ff89bd',gold='#ffe795';
+let x=5,target=x,t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function say(s){el('msg').textContent=s}
+function info(){el('count').textContent=found.size===3?'ON AIR  /  88.4 FM':found.size+' / 3 SIGNALS';el('rain').textContent=paused?'Start rain':'Pause rain'}
+function print(s,a,b,col){g.fillStyle=col;g.fillText(s,12*a,18*b+15)}
+function draw(){g.fillStyle='#0c0d28';g.fillRect(0,0,960,432);g.font='20px monospace';
+for(let i=0;i<80;i++){let h=4+(Math.floor(i/6)*17%9);for(let j=0;j<h;j++)print(i%6===0?'|':j===h-1?'_':j%2?' ':((i+j*7)%5===0?'#':':'),i,19-j,(i+j)%7===0?'#976997':'#383d73')}
+for(let i=0;i<100;i++)print(i%5?'/':'.',(i*37+Math.floor(t/6))%80,(i*17+t)%20,'#454b86')
+for(let i=0;i<4;i++){let a=7+i*20;print('(((+)))',a-3,2,found.size===3?gold:'#ae9be7');for(let j=3;j<13;j++){let k=Math.floor((j-3)/3);print('/'+'x'.repeat(2*k+1)+String.fromCharCode(92),a-k-1,j,'#817ccf')}}
+let train=(t%112)-23;print('[_o_][:::][:::][:::]>',train,12,gold);print('='.repeat(80),0,13,'#636497')
+for(let i=0;i<80;i++){let h=19-Math.floor(i/16)%3;for(let j=h;j<24;j++)print(j===h?'=':i%16===0?'|':j%2?' ':i%3?'#':' ',i,j,j===h?teal:'#514c86')}
+stars.forEach((a,i)=>{let h=18-Math.floor(a/16)%3;print(found.has(i)?'[+]':'[*]',a-1,h,found.has(i)?teal:rose);print('0'+(i+1),a-1,h-2,rose)})
+print('@',x,18-Math.floor(x/16)%3,gold);print('YOU',x-1,15-Math.floor(x/16)%3,gold)
+if(found.size===3)print('   (( SRUTHI FM IS BACK ON AIR ))   ',22,5,gold)}
+function move(n){target=Math.max(2,Math.min(77,n));if(paused)x=target;draw()}
+function scan(){let i=stars.findIndex(a=>Math.abs(x-a)<=2);if(i<0){let a=stars.filter((_,j)=>!found.has(j)).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x))[0];say(a===undefined?'All channels are live.':Math.abs(a-x)+' steps '+(a>x?'right':'left')+' to the nearest missing signal.');return}found.add(i);say(notes[i]+(found.size===3?' All stations are back. Thanks for getting me on air!':''));info();draw()}
+el('l').onclick=()=>move(target-1);el('r').onclick=()=>move(target+1);el('scan').onclick=scan;el('rain').onclick=()=>{paused=!paused;info()};c.onclick=e=>move(Math.floor(e.offsetX*80/c.clientWidth));el('reset').onclick=()=>{x=target=5;found.clear();say('Find the three pink stars and scan each one.');info();draw()};onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(target+(e.key==='ArrowLeft'?-1:1))}if(e.code==='Space'){e.preventDefault();scan()}};info();draw();setInterval(()=>{if(!paused)t++;if(x!==target)x+=Math.sign(target-x);draw()},85)
+</script></html>

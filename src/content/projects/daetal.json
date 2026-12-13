@@ -1,0 +1,13 @@
+{
+  "slug": "daetal",
+  "category": "tech",
+  "order": 2,
+  "title": "Daetal",
+  "kind": "Knowledge portal concept",
+  "summary": "A personal knowledge portal concept that groups links and notes into searchable topics.",
+  "tags": ["software", "search", "knowledge management", "concept"],
+  "focus": ["Save a link or note", "Group it into a topic", "Find it again through search"],
+  "chatAnswer": "Daetal is a concept for a personal knowledge portal that groups links and notes into searchable topics.",
+  "approved": false,
+  "chatApproved": false
+}

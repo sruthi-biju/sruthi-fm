@@ -1,0 +1,18 @@
+.grid { display: grid; grid-template-columns: minmax(240px, 0.9fr) 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.portrait { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.faceBtn { background: radial-gradient(circle at 50% 45%, #3b2d6e, transparent 66%); border: 0; padding: 0; cursor: pointer; border-radius: 0; }
+.faceBtn img { width: min(100%, 440px); height: auto; display: block; }
+.portrait figcaption { color: var(--muted); font: 1.1rem/1 var(--font-mono); }
+.badge { display: inline-block; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--coral); padding: 10px 22px; border: 3px solid var(--teal); background: rgb(16 12 37 / 0.85); box-shadow: 5px 5px 0 #000; }
+.role { font: 600 clamp(1.3rem, 2.6vw, 1.9rem)/1.2 var(--font-pixel); color: var(--paper); border-left: 5px solid var(--coral); padding-left: 14px; }
+.intro { font-size: 1.2rem; max-width: 55ch; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.line { position: relative; margin-top: 64px; padding-bottom: 90px; }
+.line h2 { font-size: 1.6rem; color: var(--yellow); }
+.track { list-style: none; padding: 0; margin: 30px 0 0; display: flex; gap: 60px; position: relative; }
+.track::before { content: ''; position: absolute; left: 0; right: 0; top: 13px; height: 6px; background: var(--teal); }
+.track li { position: relative; display: grid; gap: 4px; padding-top: 40px; }
+.stop { position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); border: 4px solid var(--paper); }
+.track small { color: var(--muted); }
+.train { position: absolute; right: 0; bottom: 0; width: 120px; height: auto; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .portrait { max-width: 300px; justify-self: center; } }

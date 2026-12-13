@@ -1,0 +1,13 @@
+{
+  "slug": "finwoven",
+  "category": "tech",
+  "order": 4,
+  "title": "Finwoven",
+  "kind": "Finance records concept",
+  "summary": "A concept for organizing investment records and tracing how financial information changes over time.",
+  "tags": ["software", "finance", "data", "concept"],
+  "focus": ["Organize investment records", "Trace changes over time"],
+  "chatAnswer": "Finwoven is a concept for organizing investment records and tracing how financial information changes over time.",
+  "approved": false,
+  "chatApproved": false
+}

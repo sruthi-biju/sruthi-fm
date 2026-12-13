@@ -1,0 +1,15 @@
+{
+  "slug": "humanoid-robot",
+  "category": "tech",
+  "order": 1,
+  "title": "Humanoid Facial Robot",
+  "shortTitle": "Humanoid Robot",
+  "kind": "Robotics capstone",
+  "summary": "A robotics capstone exploring expressive motion, face tracking, blinking and voice interaction in English and Sanskrit.",
+  "tags": ["robotics", "face tracking", "voice", "embedded", "Jetson Nano", "Raspberry Pi Pico"],
+  "focus": ["Expressive motion", "Face tracking", "Blinking", "Voice interaction in English and Sanskrit"],
+  "tools": ["Jetson Nano", "Raspberry Pi Pico"],
+  "chatAnswer": "The humanoid project explores how a robot can track a face and blink. Want to see the interaction?",
+  "approved": false,
+  "chatApproved": false
+}

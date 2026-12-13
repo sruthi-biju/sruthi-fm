@@ -1,0 +1,40 @@
+.page { position: relative; }
+.bg { position: fixed; inset: 0; z-index: -1; background:
+  linear-gradient(180deg, rgb(16 12 37 / 0.6), #100c25 75%), url('/art/kochi-960.webp') center 30% / cover; filter: saturate(0.8); }
+.num { color: var(--coral); }
+.intro { font-size: 1.15rem; color: var(--muted); }
+.desk { position: relative; margin-top: 18px; padding: clamp(24px, 5vw, 56px) clamp(12px, 4vw, 48px) 40px; background:
+  linear-gradient(180deg, #2a2044 0%, #1c1532 60%, #120d24 100%); border: 3px solid #3a2e63; box-shadow: 8px 8px 0 #000; perspective: 1200px; }
+.mixer { position: absolute; left: 0; right: 0; top: 0; height: 90px; display: flex; justify-content: space-around; padding: 14px 4%; opacity: 0.55; border-bottom: 3px solid #3a2e63; }
+.fader { flex: 1; position: relative; background: #0f0b1f; box-shadow: inset 0 0 0 2px #3a2e63; }
+.fader { max-width: 18px; margin: 0 auto; }
+.fader::after { content: ''; position: absolute; left: -60%; right: -60%; height: 10px; bottom: var(--h); background: var(--yellow); box-shadow: 2px 2px 0 #000; }
+.sleeves { list-style: none; padding: 70px 0 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 5vw, 64px); justify-items: center; }
+.item { width: min(100%, 400px); display: grid; gap: 18px; }
+.sleeve {
+  --rx: 0deg; position: relative; display: block; aspect-ratio: 1; text-decoration: none; color: var(--ink);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform 0.25s ease-out;
+  filter: drop-shadow(10px 12px 0 rgb(0 0 0 / 0.55));
+}
+.sleeve:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
+.sleeve:hover { --ry: 0deg; }
+.face { position: absolute; inset: 0 0 0 9%; background: var(--bg); overflow: hidden; display: grid; padding: 9%; align-content: start;
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.25); transform: translateZ(14px); }
+.spine { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; background: color-mix(in srgb, var(--bg) 70%, black);
+  writing-mode: vertical-rl; transform: rotate(180deg); display: grid; place-items: center; color: var(--ink); font: 700 1.1rem/1 var(--font-pixel); }
+.word { position: relative; z-index: 1; font: 700 clamp(2.2rem, 6vw, 3.6rem)/0.95 var(--font-pixel); letter-spacing: -0.01em; }
+.word[data-font='sans'] { font: 700 clamp(1.8rem, 4.6vw, 2.6rem)/1.05 var(--font-sans); letter-spacing: -0.02em; }
+.art { position: absolute; inset: 0; pointer-events: none; }
+.sleeve[data-variant='xed7'] .art { background:
+  linear-gradient(115deg, transparent 52%, var(--ink) 52% 60%, transparent 60% 66%, var(--ink) 66% 70%, transparent 70%),
+  radial-gradient(circle at 70% 62%, #ffd05c 0 14%, transparent 14.5%); }
+.sleeve[data-variant='arc-story-design'] .art { background:
+  linear-gradient(var(--ac) 0 0) 56% 58% / 34% 3px no-repeat,
+  linear-gradient(var(--ink) 0 0) 56% 72% / 34% 30% no-repeat,
+  linear-gradient(90deg, transparent 0 66%, color-mix(in srgb, var(--ac) 30%, white) 66%) 0 100% / 100% 28% no-repeat; opacity: 0.8; }
+.cap { position: absolute; left: 6%; bottom: 5%; padding: 3px 6px; font: 1rem/1 var(--font-mono); background: var(--bg); z-index: 1; }
+.label h2 { font-size: 1.7rem; margin: 0; color: var(--paper); }
+.label p { margin: 4px 0 0; color: var(--muted); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) { .sleeve { transform: none; } }
+html[data-motion='paused'] .sleeve { transform: none; transition: none; }

@@ -1,0 +1,14 @@
+{
+  "slug": "citizen-inquiry",
+  "category": "tech",
+  "order": 3,
+  "title": "Citizen Inquiry Assistant",
+  "shortTitle": "Citizen Inquiry",
+  "kind": "Proposed AI system",
+  "summary": "A proposed system for answering public-service questions from source documents and routing unresolved questions to staff.",
+  "tags": ["AI", "retrieval", "public services", "proposal"],
+  "focus": ["Answer from source documents", "Route unresolved questions to staff"],
+  "chatAnswer": "Citizen Inquiry Assistant is a proposed system that answers public-service questions from source documents and hands unresolved ones to staff.",
+  "approved": false,
+  "chatApproved": false
+}

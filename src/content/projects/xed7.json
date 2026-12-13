@@ -1,0 +1,19 @@
+{
+  "slug": "xed7",
+  "category": "branding",
+  "order": 1,
+  "title": "xed7",
+  "kind": "Streetwear identity",
+  "summary": "A streetwear identity exploring a wordmark, mascot and applications.",
+  "tags": ["branding", "streetwear", "wordmark", "mascot", "apparel"],
+  "focus": ["Wordmark", "Mascot", "Applications"],
+  "theme": { "bg": "#FF6A2B", "ink": "#16121C", "paper": "#FFE9DA", "accent": "#16121C", "font": "display" },
+  "sections": [
+    { "id": "sketch", "label": "Sketch", "plates": ["Early wordmark sketches", "Mascot sketches"] },
+    { "id": "identity", "label": "Identity", "plates": ["Approved wordmark", "Approved mascot", "Colour and type"] },
+    { "id": "in-use", "label": "In use", "plates": ["Apparel application", "Tags and labels"] }
+  ],
+  "chatAnswer": "xed7 is a streetwear identity exploring a wordmark, a mascot and how they live on apparel.",
+  "approved": false,
+  "chatApproved": false
+}
