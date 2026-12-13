@@ -85,7 +85,6 @@
 .screen::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 4px); }
 .screen img { width: 70% !important; }
 .screenText { font: clamp(0.8rem, 1.3cqw, 1.3rem)/1 var(--font-mono); color: var(--teal); letter-spacing: 0.08em; text-shadow: 0 0 6px var(--teal); }
-.scene[data-animate] .screen[data-phase='idle'] .screenText { animation: blink 2.4s steps(2) infinite; }
 .wave { width: 92%; height: 70%; }
 .wave polyline { fill: none; stroke: var(--coral); stroke-width: 2.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px var(--coral)); }
 

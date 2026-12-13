@@ -41,7 +41,7 @@
 @keyframes bar { from { transform: scaleY(calc(var(--amp) * 0.15)); } to { transform: scaleY(var(--amp)); } }
 .rds { display: grid; gap: 4px; text-align: right; font: 1.15rem/1 var(--font-mono); white-space: nowrap; }
 .rdsLabel { color: var(--teal); }
-.rdsText { color: var(--yellow); animation: rdsIn 0.4s steps(4); max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }
+.rdsText { color: var(--yellow); max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }
 @keyframes rdsIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 html[data-motion='paused'] .meters span { animation: none; }
 
