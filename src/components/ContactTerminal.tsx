@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { site } from '../content'
 import { useStation } from '../lib/station'
+import { Icon } from './Icon'
 import s from './ContactTerminal.module.css'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'copied'
@@ -72,73 +73,78 @@ export function ContactTerminal() {
     }
   }
 
-  const field = (k: 'name' | 'email' | 'message', label: string, type = 'text') => (
+  const field = (k: 'name' | 'email' | 'message', label: string, type = 'text', ph = '') => (
     <div className={s.field}>
-      <label htmlFor={`ct-${k}`}>{label}</label>
+      <label htmlFor={`ct-${k}`}>{label} <span className={s.req} aria-hidden="true">*</span></label>
       {k === 'message' ? (
-        <textarea id={`ct-${k}`} rows={5} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `ct-${k}-err` : undefined} maxLength={4000} />
+        <textarea id={`ct-${k}`} rows={4} placeholder={ph} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `ct-${k}-err` : undefined} maxLength={4000} required />
       ) : (
-        <input id={`ct-${k}`} type={type} value={form[k]} autoComplete={k === 'name' ? 'name' : 'email'} onChange={(e) => setForm({ ...form, [k]: e.target.value })} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `ct-${k}-err` : undefined} maxLength={k === 'name' ? 100 : 254} />
+        <input id={`ct-${k}`} type={type} placeholder={ph} value={form[k]} autoComplete={k === 'name' ? 'name' : 'email'} onChange={(e) => setForm({ ...form, [k]: e.target.value })} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `ct-${k}-err` : undefined} maxLength={k === 'name' ? 100 : 254} required />
       )}
       {errors[k] && <span id={`ct-${k}-err`} className={s.err}>{errors[k]}</span>}
     </div>
   )
 
   return (
-    <div className={s.wrap}>
-      <div className={s.radio}>
-        <div className={s.left} aria-hidden="true">
-          <span className={s.plate}>SRUTHI FM</span>
-          <span className={s.mini}><img src="/art/kochi-960.webp" alt="" /></span>
-          <span className={s.dial} />
-          <span className={s.knobs}><i /><i /></span>
-        </div>
-        <form className={s.screen} onSubmit={submit} noValidate aria-describedby="ct-mode">
+    <div className={s.card} data-sent={status === 'sent' || undefined}>
+      <div className={s.paper}>
+        <form className={s.form} onSubmit={submit} noValidate aria-describedby="ct-mode">
           {status === 'sent' ? (
             <div className={s.done} role="status">
-              <p className={s.prompt}>&gt; MESSAGE ACCEPTED</p>
-              <p>Thanks, {form.name.trim()}. Your message is on its way and Sruthi will reply to {form.email.trim()}.</p>
+              <p className={s.doneTitle}>Postcard sent!</p>
+              <p>Thanks, {form.name.trim()}. Sruthi will reply to {form.email.trim()}.</p>
             </div>
           ) : (
             <>
-              <p className={s.prompt}>&gt; NEW TRANSMISSION</p>
-              {field('name', 'Name')}
-              {field('email', 'Email', 'email')}
-              {field('message', 'Message')}
+              {field('name', 'Name', 'text', 'Your name')}
+              {field('email', 'Email', 'email', 'you@example.com')}
+              {field('message', 'Message', 'text', 'Write your message…')}
               <div className={s.hp} aria-hidden="true">
                 <label htmlFor="ct-website">Leave this empty</label>
                 <input id="ct-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
               </div>
-              <p id="ct-mode" className={s.mode}>
-                {mode === 'api' && 'Messages go straight to Sruthi.'}
-                {mode === 'email' && 'This opens your own email app with the message filled in.'}
-                {mode === 'none' && 'Direct delivery isn’t connected on this preview yet. Copy your message and keep it for when it’s live.'}
-              </p>
               <div className={s.actions}>
                 {mode === 'api' && (
-                  <button type="submit" className="btn" disabled={status === 'sending'} aria-busy={status === 'sending'}>
-                    {status === 'sending' ? 'Sending…' : 'Send →'}
+                  <button type="submit" className={s.send} disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                    <Icon name="send" size={18} /> {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden="true">→</span>
                   </button>
                 )}
                 {mode === 'email' && (
                   <>
-                    <a className="btn" href={`mailto:${site.publicEmail}?subject=${encodeURIComponent('Hello from Sruthi FM')}&body=${encodeURIComponent(draft())}`} onClick={(e) => { if (!validate()) e.preventDefault() }}>
-                      Open email app
+                    <a className={s.send} href={`mailto:${site.publicEmail}?subject=${encodeURIComponent('Hello from Sruthi FM')}&body=${encodeURIComponent(draft())}`} onClick={(e) => { if (!validate()) { e.preventDefault(); play('error') } else play('confirm') }}>
+                      <Icon name="send" size={18} /> Send <span aria-hidden="true">→</span>
                     </a>
-                    <button type="button" className="btn ghost" onClick={() => copy(site.publicEmail, 'Address')}>Copy address</button>
+                    <button type="button" className={s.copy} onClick={() => copy(site.publicEmail, 'Address')}>Copy address</button>
                   </>
                 )}
                 {mode === 'none' && (
-                  <button type="button" className="btn" onClick={() => { if (validate()) void copy(draft(), 'Your message') }}>Copy my message</button>
+                  <button type="button" className={s.send} onClick={() => { if (validate()) void copy(draft(), 'Your message') }}>Copy my message</button>
                 )}
               </div>
+              <p id="ct-mode" className={s.mode}>
+                {mode === 'api' && 'Messages go straight to Sruthi.'}
+                {mode === 'email' && 'Send opens your own email app with the postcard filled in.'}
+                {mode === 'none' && 'Direct delivery isn’t connected yet. Copy your message and keep it for later.'}
+              </p>
               <p className={s.note} role="status" aria-live="polite">{note}</p>
             </>
           )}
         </form>
-      </div>
-      <div className={s.cat} data-sent={status === 'sent' || undefined} aria-hidden="true">
-        <img className="sprite" src={status === 'sent' ? '/art/mail.webp' : '/art/sleep.webp'} alt="" width={512} height={512} />
+        <div className={s.back} aria-hidden="true">
+          <div className={s.stampRow}>
+            <svg className={s.waves} viewBox="0 0 120 50"><path d="M0 10 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M0 25 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M0 40 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" /></svg>
+            <span className={s.stamp}><img className="sprite" src="/art/smile-256.webp" alt="" width={120} height={120} /></span>
+          </div>
+          <span className={s.line}>Sruthi Biju</span>
+          <span className={s.line}>Studio 88.4</span>
+          <span className={s.line}>Kochi, Kerala</span>
+          <svg className={s.postmark} viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="38" />
+            <path d="M30 74 q2 -18 8 -30 M38 44 q-10 -4 -16 2 M38 44 q-4 -10 -14 -10 M38 44 q8 -8 16 -4 M38 44 q10 0 14 8" />
+            <path d="M58 74 q0 -14 6 -24 M64 50 q-8 -4 -13 1 M64 50 q-2 -9 -10 -9 M64 50 q7 -6 13 -2 M64 50 q8 1 10 8" />
+            <path d="M22 76 h56" />
+          </svg>
+        </div>
       </div>
     </div>
   )

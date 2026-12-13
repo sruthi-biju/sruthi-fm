@@ -1,0 +1,28 @@
+{
+  "slug": "siva-robotics",
+  "category": "branding",
+  "order": 3,
+  "title": "SIVA Robotics",
+  "kind": "Brand identity for a robotics company",
+  "summary": "A mark built from the company's three lines of work. A drone, a robotic arm and a humanoid sit along a zigzag that reads as an S.",
+  "tags": ["branding", "robotics", "logo", "identity"],
+  "role": "Brand design",
+  "focus": ["Show drone solutions, robotic arms and humanoids in one mark.", "Keep a simpler S that still works at app-icon size."],
+  "decisions": [
+    "The early sheet labels each figure on the S, so the mark explains the business.",
+    "The final system steps down from the full lockup to the figures, then to the bare S chevron, then to the wordmark alone.",
+    "A palette of six blues runs from deep navy to pale sky, and every version is shown on white, light blue and black."
+  ],
+  "theme": { "bg": "#d8edff", "ink": "#0a1b2f", "paper": "#ffffff", "accent": "#0598ce", "font": "sans" },
+  "sections": [
+    { "id": "final", "label": "Final identity", "plates": ["Final logo system and palette"] },
+    { "id": "exploration", "label": "Early exploration", "plates": ["First sketches of the mark"] }
+  ],
+  "media": [
+    { "src": "/work/siva-robotics/final-identity.webp", "alt": "SIVA logo system: six blue swatches beside the full lockup, the icon, the S chevron and the wordmark, each on white, light blue and black.", "caption": "Final logo system and palette", "credit": "The finalised version.", "width": 930, "height": 467 },
+    { "src": "/work/siva-robotics/early-exploration.webp", "alt": "Early SIVA sheet: the S mark with a drone, robotic arm and humanoid in blue, white and black, and a labelled diagram naming drone solutions, robotic arms and humanoids.", "caption": "First sketches of the mark", "credit": "Early brainstorming, before the final version.", "width": 1077, "height": 623 }
+  ],
+  "chatAnswer": "Sruthi designed the identity for SIVA Robotics. The mark puts a drone, a robotic arm and a humanoid along an S, one for each line of work.",
+  "approved": true,
+  "chatApproved": false
+}

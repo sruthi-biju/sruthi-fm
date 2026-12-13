@@ -60,7 +60,6 @@ export const site = {
     { when: '23 Jul 2026', label: 'Joining TCS', detail: 'I joined Tata Consultancy Services as a Systems Engineer.' },
     { when: 'Dec 2026', label: 'AI engineering', detail: 'My role is now AI Engineer. During AI enablement training I design and build proofs of concept for stakeholder use cases, then present the results to the people who brought us the problem.' },
   ],
-  brandCredits: ['SIVA Robotics & Automation Pvt. Ltd.', 'Bytenora'],
   publicEmail: (import.meta.env.VITE_PUBLIC_EMAIL ?? '').trim(),
   contactMode: (import.meta.env.VITE_CONTACT_MODE ?? 'none') as 'none' | 'email' | 'api',
   askMode: (import.meta.env.VITE_ASK_MODE ?? 'local') as 'local' | 'connected',

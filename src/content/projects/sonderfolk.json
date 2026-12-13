@@ -6,14 +6,28 @@
   "kind": "Animated stories",
   "icon": "film",
   "summary": "Sonderfolk is where Sruthi retells stories through animation. The featured reel, Pakkanar, is a 53-second retelling of a Kerala legend.",
-  "tags": ["animation", "storytelling", "folklore", "Kerala", "reels"],
+  "tags": [
+    "animation",
+    "storytelling",
+    "folklore",
+    "Kerala",
+    "reels"
+  ],
   "challenge": "I wanted to see if a story about a basket maker could make a roomful of people with laptops look a little ridiculous. The leap from a temple courtyard to a meeting table became the punchline.",
   "featured": "Pakkanar · 53.5 seconds · Animated retelling of a Kerala legend",
   "endCard": "What are you overthinking?",
   "transcript": "Even a god couldn't solve this problem. But a basket maker did. In just two words.\n\nAccording to an old Kerala legend, Parasurama was trying to install an idol. But no matter what he tried, it simply wouldn't stay in place. Along came Pakkanar, a humble basket maker. He walked up to the idol and said... Ivide parkku. Stay here. And it did.\n\nSomewhere along the way, we started believing that difficult problems must have complicated solutions. So we hold meetings. Make presentations. Consult experts. And sometimes... all we needed was a Pakkanar.",
-  "credits": ["Series: Sonderfolk.", "Story: a traditional Kerala legend."],
-  "links": [{ "label": "Watch on Instagram", "href": "https://www.instagram.com/sonderfolk_/" }],
+  "credits": [
+    "Series: Sonderfolk.",
+    "Story: a traditional Kerala legend."
+  ],
+  "links": [
+    {
+      "label": "Watch on Instagram",
+      "href": "https://www.instagram.com/sonderfolk_/"
+    }
+  ],
   "chatAnswer": "Sonderfolk is where Sruthi retells stories through animation. In the Pakkanar reel, two words solve a problem that everyone else has overcomplicated.",
-  "approved": false,
+  "approved": true,
   "chatApproved": false
 }

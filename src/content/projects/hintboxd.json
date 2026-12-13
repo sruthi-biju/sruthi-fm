@@ -5,15 +5,33 @@
   "title": "Hintboxd",
   "kind": "Gift discovery app",
   "summary": "A gift discovery app built around a simple question. How can you learn what someone might like without ruining the surprise?",
-  "tags": ["React", "Netlify Functions", "Netlify Blobs", "quiz", "product design"],
+  "tags": [
+    "React",
+    "Netlify Functions",
+    "Netlify Blobs",
+    "quiz",
+    "product design"
+  ],
   "howItWorks": "The giver creates a challenge link. The recipient plays a QuizPop quiz. The giver can then review gift ideas, compare clues from the answers and filter by budget and gift type.",
-  "decisions": ["Keep the two experiences separate. QuizPop feels like a challenge between friends, while the gift shortlist lives on the host side. Explain the data shared with the host before play."],
-  "tools": ["React", "Netlify Functions", "Netlify Blobs"],
+  "decisions": [
+    "Keep the two experiences separate. QuizPop feels like a challenge between friends, while the gift shortlist lives on the host side. Explain the data shared with the host before play."
+  ],
+  "tools": [
+    "React",
+    "Netlify Functions",
+    "Netlify Blobs"
+  ],
   "links": [
-    { "label": "Open Hintboxd", "href": "https://hintboxd.netlify.app/" },
-    { "label": "View the repository", "href": "https://github.com/sruthi-biju/Hintboxd" }
+    {
+      "label": "Open Hintboxd",
+      "href": "https://hintboxd.netlify.app/"
+    },
+    {
+      "label": "View the repository",
+      "href": "https://github.com/sruthi-biju/Hintboxd"
+    }
   ],
   "chatAnswer": "Hintboxd uses a shared quiz to suggest gifts. The giver gets a private shortlist with reasons behind the ideas.",
-  "approved": false,
+  "approved": true,
   "chatApproved": false
 }

@@ -5,27 +5,84 @@
   "title": "xed7",
   "kind": "Streetwear identity exploration, 2026",
   "summary": "A fox with a tape measure gave the brand a tailor. The short, heavy wordmark works on its own at small sizes. When there is room, the fox can take over the composition.",
-  "tags": ["branding", "streetwear", "wordmark", "mascot", "apparel"],
+  "tags": [
+    "branding",
+    "streetwear",
+    "wordmark",
+    "mascot",
+    "apparel"
+  ],
   "year": "2026",
-  "focus": ["Develop a mark that reads on a small woven label.", "Create a character that can carry the back of a T-shirt."],
+  "focus": [
+    "Develop a mark that reads on a small woven label.",
+    "Create a character that can carry the back of a T-shirt."
+  ],
   "decisions": [
     "The studies compare an open edge, a softer corner and a box cut.",
     "The rounded lettering keeps the counters visible.",
     "The angular fox head repeats the sharp cut of the 7.",
     "The boards show pine, bone, black and orange. This page uses ink on bone with orange for emphasis, and keeps pine in the garments."
   ],
-  "theme": { "bg": "#FAF3E8", "ink": "#101010", "paper": "#FFFFFF", "accent": "#F47624", "font": "display" },
+  "theme": {
+    "bg": "#FAF3E8",
+    "ink": "#101010",
+    "paper": "#FFFFFF",
+    "accent": "#F47624",
+    "font": "display"
+  },
   "sections": [
-    { "id": "character", "label": "Character", "plates": ["The fox tailor", "Fox head study"] },
-    { "id": "in-use", "label": "In use", "plates": ["Labels, tags and packaging", "Campaign and back print"] }
+    {
+      "id": "character",
+      "label": "Character",
+      "plates": [
+        "The fox tailor",
+        "Fox head study"
+      ]
+    },
+    {
+      "id": "in-use",
+      "label": "In use",
+      "plates": [
+        "Labels, tags and packaging",
+        "Campaign and back print"
+      ]
+    }
   ],
   "media": [
-    { "src": "/work/xed7/fox-tailor.webp", "alt": "Illustration of a fox in a white tee and green trousers, tangled in orange thread beside a spool, with the xed7 lockup.", "caption": "The fox tailor", "credit": "Mascot study made with Gemini.", "width": 1600, "height": 979 },
-    { "src": "/work/xed7/fox-head.webp", "alt": "Close-up of the fox head in orange and cream with a 7 shape on its cheek and a leather strap at the neck.", "caption": "Fox head study", "credit": "Mascot study made with Gemini.", "width": 1100, "height": 1171 },
-    { "src": "/work/xed7/brand-kit.webp", "alt": "Mockups: a woven chest label on a green overshirt, a hangtag, an orange order card and black mailer packaging, all with the xed7 mark.", "caption": "Labels, tags and packaging", "credit": "Rendered mockup. A small chest mark leaves the back free for the fox. The cut of the 7 stays visible at label size.", "width": 1774, "height": 887 },
-    { "src": "/work/xed7/campaign.webp", "alt": "Mockups: a full-body fox poster, a green tee with the fox pulling a giant orange 7 across the back, an order card and a fox sticker.", "caption": "Campaign and back print", "credit": "Rendered mockup. The mascot carries the tailoring idea into print.", "width": 1774, "height": 887 }
+    {
+      "src": "/work/xed7/fox-tailor.webp",
+      "alt": "Illustration of a fox in a white tee and green trousers, tangled in orange thread beside a spool, with the xed7 lockup.",
+      "caption": "The fox tailor",
+      "credit": "Mascot study made with Gemini.",
+      "width": 1600,
+      "height": 979
+    },
+    {
+      "src": "/work/xed7/fox-head.webp",
+      "alt": "Close-up of the fox head in orange and cream with a 7 shape on its cheek and a leather strap at the neck.",
+      "caption": "Fox head study",
+      "credit": "Mascot study made with Gemini.",
+      "width": 1100,
+      "height": 1171
+    },
+    {
+      "src": "/work/xed7/brand-kit.webp",
+      "alt": "Mockups: a woven chest label on a green overshirt, a hangtag, an orange order card and black mailer packaging, all with the xed7 mark.",
+      "caption": "Labels, tags and packaging",
+      "credit": "Rendered mockup. A small chest mark leaves the back free for the fox. The cut of the 7 stays visible at label size.",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "src": "/work/xed7/campaign.webp",
+      "alt": "Mockups: a full-body fox poster, a green tee with the fox pulling a giant orange 7 across the back, an order card and a fox sticker.",
+      "caption": "Campaign and back print",
+      "credit": "Rendered mockup. The mascot carries the tailoring idea into print.",
+      "width": 1774,
+      "height": 887
+    }
   ],
   "chatAnswer": "For xed7, Sruthi explored a wordmark that fits a clothing tag and a fox tailor for larger streetwear graphics.",
-  "approved": false,
+  "approved": true,
   "chatApproved": false
 }

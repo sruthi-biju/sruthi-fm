@@ -1,3 +1,4 @@
+import '@fontsource/caveat/600.css'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PixelPlant } from '../components/PixelPlant'
@@ -33,6 +34,10 @@ export default function About() {
             <img className="sprite" src={`/art/${face}.webp`} alt="Pixel portrait of Sruthi in lavender glasses, star headphones and a brown dress" width={512} height={512} />
           </button>
           <figcaption>Tap to say hi.</figcaption>
+          <figure className={s.polaroid}>
+            <img src="/art/sruthi-photo.webp" alt="Photo of Sruthi smiling, in glasses and a black jacket, beside a glowing AI Lab sign" width={700} height={1050} loading="lazy" />
+            <figcaption>The real one.</figcaption>
+          </figure>
         </figure>
         <div className={s.text}>
           <h1 className={s.badge}>About Sruthi</h1>

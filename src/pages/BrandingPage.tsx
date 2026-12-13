@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { byCategory, projectPath, site } from '../content'
+import { byCategory, projectPath } from '../content'
 import type { Project } from '../content/types'
 import { useMeta } from '../lib/useMeta'
 import { useStation } from '../lib/station'
@@ -31,7 +31,6 @@ export default function BrandingPage() {
           {shown.map((p, i) => <Sleeve key={p.slug} p={p} i={i} />)}
         </ul>
       </div>
-      <p className={s.also}>Also on this station: brand design for {site.brandCredits.join(' and ')}. Full cases for these are on the way.</p>
       {pages > 1 && (
         <nav className={s.pager} aria-label="More sleeves">
           <button type="button" className="btn small ghost" disabled={page === 0} onClick={() => setPage((x) => x - 1)}><Icon name="back" /> Previous</button>

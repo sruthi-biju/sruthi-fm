@@ -10,9 +10,11 @@ import sonderfolk from '../../src/content/projects/sonderfolk.json'
 import careerAtlas from '../../src/content/projects/career-atlas.json'
 import hintboxd from '../../src/content/projects/hintboxd.json'
 import nsap from '../../src/content/projects/nsap-classifier.json'
+import siva from '../../src/content/projects/siva-robotics.json'
+import bytenora from '../../src/content/projects/bytenora.json'
 
 interface Raw { slug: string; category: string; title: string; summary: string; approved: boolean; chatApproved: boolean; chatAnswer?: string }
-const all = [humanoid, daetal, citizen, finwoven, xed7, arc, sonderfolk, careerAtlas, hintboxd, nsap] as Raw[]
+const all = [humanoid, daetal, citizen, finwoven, xed7, arc, sonderfolk, careerAtlas, hintboxd, nsap, siva, bytenora] as Raw[]
 
 export const publishedProjects = all.filter((p) => p.approved)
 export const chatContext = all

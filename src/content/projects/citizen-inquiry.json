@@ -5,12 +5,32 @@
   "title": "CivicOne",
   "kind": "Multilingual casework platform",
   "summary": "A multilingual municipal inquiry and casework platform for housing, permits and social services. Residents can ask questions in English, Hindi or Malayalam.",
-  "tags": ["Next.js", "TypeScript", "FastAPI", "retrieval", "multilingual", "public services"],
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "FastAPI",
+    "retrieval",
+    "multilingual",
+    "public services"
+  ],
   "howItWorks": "A resident asks about permits. The system narrows the request, retrieves relevant guidance and shows a source. If the policy does not settle the question, the resident can review a summary before sending it to staff.",
-  "decisions": ["Keep details such as an address in the private intake service. Send a limited set of service and topic codes to the public policy search service."],
-  "tools": ["Next.js", "TypeScript", "FastAPI", "Structured retrieval", "Multilingual policy content"],
-  "links": [{ "label": "View the repository", "href": "https://github.com/sruthi-biju/CivicOne" }],
+  "decisions": [
+    "Keep details such as an address in the private intake service. Send a limited set of service and topic codes to the public policy search service."
+  ],
+  "tools": [
+    "Next.js",
+    "TypeScript",
+    "FastAPI",
+    "Structured retrieval",
+    "Multilingual policy content"
+  ],
+  "links": [
+    {
+      "label": "View the repository",
+      "href": "https://github.com/sruthi-biju/CivicOne"
+    }
+  ],
   "chatAnswer": "CivicOne helps residents find policy guidance in three languages. It can hand unresolved questions to staff with context.",
-  "approved": false,
+  "approved": true,
   "chatApproved": false
 }

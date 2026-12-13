@@ -6,20 +6,60 @@
   "shortTitle": "Humanoid Robot",
   "kind": "Robotics capstone",
   "summary": "A 26-degree-of-freedom robotic face that follows a visitor and coordinates its eyes, brows, jaw and lips with speech.",
-  "tags": ["robotics", "face tracking", "voice", "embedded", "servos", "IEEE paper"],
+  "tags": [
+    "robotics",
+    "face tracking",
+    "voice",
+    "embedded",
+    "servos",
+    "IEEE paper"
+  ],
   "role": "Research and documentation lead on an eight-person team",
   "year": "December 2024 to April 2026, ASIET capstone",
   "challenge": "How could a visitor tell that a robotic portrait of Adi Shankaracharya was addressing them? The face needed to follow a person and coordinate its eyes, brows, jaw and lips with speech.",
   "contribution": "I led the research, documentation and reporting for the team. I helped explain how the separate mechanisms and software worked together and what the lab prototype could demonstrate.",
   "outcome": "The 26-degree-of-freedom prototype demonstrated face tracking, blinking and coordinated facial movement in the lab. The project led to an IEEE conference paper.",
   "howItWorks": "The main computer handled vision and speech. A separate microcontroller layer translated movement commands into timed signals for the facial and neck servos.",
-  "decisions": ["Image processing and speech take varying amounts of time, while servo signals need consistent timing. Splitting those jobs let the team handle expression control separately from the heavier computation."],
-  "lessons": ["Test the timing of a whole expression as carefully as each individual movement."],
+  "decisions": [
+    "Image processing and speech take varying amounts of time, while servo signals need consistent timing. Splitting those jobs let the team handle expression control separately from the heavier computation."
+  ],
+  "lessons": [
+    "Test the timing of a whole expression as carefully as each individual movement."
+  ],
   "media": [
-    { "src": "/work/humanoid-robot/interaction.mp4", "poster": "/work/humanoid-robot/interaction-poster.webp", "alt": "Phone video of the robot head on a lab bench next to its orange face shell, moving as it interacts in real time.", "caption": "Real-time interaction in the lab.", "label": "Real footage", "width": 406, "height": 720 },
-    { "src": "/work/humanoid-robot/lab-prototype.webp", "alt": "The robot head without its shell: two eyes, servo-driven brows and jaw, mounted on a neck of metal linkages over an orange base.", "caption": "The exposed head and neck mechanism.", "label": "Photo", "width": 508, "height": 983 },
-    { "src": "/work/humanoid-robot/expressions.webp", "alt": "Four photos of the robot head side by side, each showing a different expression of eyes, brows and mouth.", "caption": "Four baseline expressions, from Fig. 8 of the paper.", "label": "From the paper", "width": 670, "height": 222 },
-    { "src": "/work/humanoid-robot/render.webp", "alt": "A rendered image of the finished robotic portrait.", "caption": "A concept render of the finished portrait.", "label": "AI-generated render", "width": 1000, "height": 1395 }
+    {
+      "src": "/work/humanoid-robot/interaction.mp4",
+      "poster": "/work/humanoid-robot/interaction-poster.webp",
+      "alt": "Phone video of the robot head on a lab bench next to its orange face shell, moving as it interacts in real time.",
+      "caption": "Real-time interaction in the lab.",
+      "label": "Real footage",
+      "width": 406,
+      "height": 720
+    },
+    {
+      "src": "/work/humanoid-robot/lab-prototype.webp",
+      "alt": "The robot head without its shell: two eyes, servo-driven brows and jaw, mounted on a neck of metal linkages over an orange base.",
+      "caption": "The exposed head and neck mechanism.",
+      "label": "Photo",
+      "width": 508,
+      "height": 983
+    },
+    {
+      "src": "/work/humanoid-robot/expressions.webp",
+      "alt": "Four photos of the robot head side by side, each showing a different expression of eyes, brows and mouth.",
+      "caption": "Four baseline expressions, from Fig. 8 of the paper.",
+      "label": "From the paper",
+      "width": 670,
+      "height": 222
+    },
+    {
+      "src": "/work/humanoid-robot/render.webp",
+      "alt": "A rendered image of the finished robotic portrait.",
+      "caption": "A concept render of the finished portrait.",
+      "label": "AI-generated render",
+      "width": 1000,
+      "height": 1395
+    }
   ],
   "publication": {
     "title": "Development of a Distributed 26-DoF Realistic Humanoid Facial Robot",
@@ -39,6 +79,6 @@
     "Mentored by Dr. Sreepriya S."
   ],
   "chatAnswer": "Sruthi led research and documentation on an eight-person team. The robot followed faces, blinked and coordinated lip and jaw movement with speech.",
-  "approved": false,
+  "approved": true,
   "chatApproved": false
 }
