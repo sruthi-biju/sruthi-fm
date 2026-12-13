@@ -48,7 +48,7 @@ export default function SideQuestsPage() {
           <ul className={s.list}>
             {prizes.map((q) => (
               <li key={q.slug}>
-                <Link to={q.href} className={s.item} onClick={() => q.slug === 'dead-air' && tune('dead-air')}>
+                <Link to={q.href} className={s.item} data-spot onClick={() => q.slug === 'dead-air' && tune('dead-air')}>
                   <span className={s.ball} style={{ background: q.color }}><Icon name={q.icon} size={22} /></span>
                   <span><strong>{q.title}</strong><small>{q.kind}</small></span>
                   <Icon name="arrow" />

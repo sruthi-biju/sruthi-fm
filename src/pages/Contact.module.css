@@ -12,3 +12,4 @@
   .arrow, .flower { display: none; }
   .hand { max-width: none; }
 }
+.page { overflow-x: clip; padding-bottom: 130px; }

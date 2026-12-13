@@ -32,4 +32,14 @@ describe('local guide', () => {
     expect(a.answer).toBe(MISSING)
     expect(a.links.map((l) => l.href)).toEqual(['/work', '/contact'])
   })
+  it('handles small talk and weather without a project', () => {
+    expect(localAnswer('hey', projects).answer).toMatch(/Welcome to 88.4/)
+    expect(localAnswer('whats the weather like?', projects).intent).toBe('weather')
+    expect(localAnswer('thank you!', projects).matched).toBe(true)
+  })
+  it('gives phone, email and LinkedIn when asked for contact', () => {
+    const a = localAnswer('can I get her phone number?', projects, { phone: '+91 83019 45116', email: 'a@b.co', linkedin: 'https://www.linkedin.com/in/x/' })
+    expect(a.answer).toContain('+91 83019 45116')
+    expect(a.links.map((l) => l.href)).toEqual(['tel:+918301945116', 'mailto:a@b.co', 'https://www.linkedin.com/in/x/', '/contact'])
+  })
 })

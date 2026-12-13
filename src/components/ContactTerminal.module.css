@@ -1,8 +1,11 @@
 /* Airmail postcard. Stripes on the edge, lilac shadow, stamp and postmark on the right. */
 .card { --stripe: #e2553f; --stripe2: #3f8f8a; --cream: #fbf3e4; --ink2: #2b1c3d; --lilac: #8a6fc0;
-  position: relative; padding: 14px; border-radius: 18px; rotate: 1.2deg;
+  position: relative; padding: 14px; border-radius: 18px; rotate: 1.2deg; isolation: isolate; }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: repeating-linear-gradient(135deg, var(--stripe) 0 16px, var(--cream) 16px 26px, var(--stripe2) 26px 42px, var(--cream) 42px 52px);
-  box-shadow: 14px 14px 0 #c9b6ee, 14px 14px 0 3px #000; }
+  box-shadow: 14px 14px 0 #c9b6ee, 14px 14px 0 3px #000; transition: scale 0.6s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.4s; }
+.card[data-post='fold']::before, .card[data-post='fly']::before { scale: 0.3; opacity: 0; }
+.card[data-post='carry']::before { animation: paperBack 0.5s ease-out both; }
 .paper { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(16px, 3vw, 32px); background: var(--cream); color: var(--ink2); border-radius: 8px; padding: clamp(18px, 3vw, 30px); }
 .form { display: grid; align-content: start; gap: 12px; padding-right: clamp(12px, 2.4vw, 28px); border-right: 2px solid #d8c8e6; }
 .field { display: grid; gap: 6px; }
@@ -35,7 +38,8 @@
 .card[data-sent] .postmark { animation: thump 0.5s steps(3) both; }
 @keyframes thump { from { scale: 1.6; opacity: 0; } }
 @media (max-width: 760px) {
-  .card { rotate: 0deg; padding: 10px; box-shadow: 8px 8px 0 #c9b6ee, 8px 8px 0 3px #000; }
+  .card { rotate: 0deg; padding: 10px; }
+  .card::before { box-shadow: 8px 8px 0 #c9b6ee, 8px 8px 0 3px #000; }
   .paper { grid-template-columns: 1fr; }
   .form { border-right: 0; padding-right: 0; order: 2; }
   .back { order: 1; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; }
@@ -44,3 +48,39 @@
   .stampRow { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .card[data-sent] .postmark { animation: none; } }
+
+/* ---- delivery: fold → fly to the cat → cat walks off → comes back ---- */
+.paper { transition: scale 0.6s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.4s; }
+.card[data-post='fold'] > .paper, .card[data-post='fly'] > .paper { scale: 0.35; opacity: 0; }
+.card[data-post='carry'] > .paper { animation: paperBack 0.5s ease-out both; }
+@keyframes paperBack { from { opacity: 0; scale: 0.9; } }
+.envelope { position: absolute; left: 50%; top: 50%; width: 150px; height: 96px; margin: -48px 0 0 -75px; z-index: 5; opacity: 0; pointer-events: none;
+  background: linear-gradient(to top right, #f4e3c4 49.5%, transparent 50.5%) left / 50% 100% no-repeat, linear-gradient(to top left, #f4e3c4 49.5%, transparent 50.5%) right / 50% 100% no-repeat, #fbf3e4;
+  border: 3px solid #2b1c3d; border-radius: 4px; box-shadow: 0 8px 0 rgb(0 0 0 / 0.25); }
+.flap { position: absolute; left: -3px; right: -3px; top: -3px; height: 60%; background: #efdcb9; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; rotate: x 180deg; border-top: 3px solid #2b1c3d; }
+.seal { position: absolute; left: 50%; top: 46%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #e2553f; border: 2px solid #2b1c3d; opacity: 0; }
+.card[data-post='fold'] .envelope { animation: envIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.card[data-post='fold'] .flap { animation: flapShut 0.35s 0.35s ease-in both; }
+.card[data-post='fold'] .seal { animation: pop 0.2s 0.6s both; }
+.card[data-post='fly'] .envelope { opacity: 1; animation: envFly 0.85s cubic-bezier(0.5, 0, 0.3, 1) both; }
+.card[data-post='fly'] .flap { rotate: x 0deg; } .card[data-post='fly'] .seal { opacity: 1; }
+@keyframes envIn { from { opacity: 0; scale: 2.6 1.9; } 40% { opacity: 1; } to { opacity: 1; scale: 1; } }
+@keyframes flapShut { from { rotate: x 180deg; } to { rotate: x 0deg; } }
+@keyframes pop { from { opacity: 0; scale: 2; } to { opacity: 1; scale: 1; } }
+@keyframes envFly { 0% { translate: 0 0; scale: 1; } 45% { translate: calc(var(--dx) * 0.5) calc(var(--dy) * 0.5 - 90px); rotate: 14deg; } 100% { translate: var(--dx) var(--dy); scale: 0.28; rotate: -8deg; opacity: 0.9; } }
+
+.cat { position: absolute; right: 6%; bottom: -96px; width: 128px; z-index: 6; pointer-events: none; }
+.cat img { width: 100%; height: auto; display: block; }
+.card[data-post='carry'] .cat { animation: walkOff 3s linear both; }
+.card[data-post='carry'] .cat img, .card[data-post='return'] .cat img { animation: bob 0.28s steps(2) infinite; }
+.card[data-post='away'] .cat { opacity: 0; translate: 110vw 0; }
+.card[data-post='return'] .cat { animation: walkBack 3s cubic-bezier(0.2, 0.6, 0.4, 1) both; }
+.card[data-post='return'] .cat img { scale: -1 1; }
+.card[data-post='home'] .cat img { animation: settle 0.5s steps(3) both; }
+@keyframes walkOff { from { translate: 0 0; } to { translate: 110vw 0; } }
+@keyframes walkBack { from { translate: 110vw 0; } to { translate: 0 0; } }
+@keyframes bob { 50% { translate: 0 -5px; } }
+@keyframes settle { from { translate: 0 -10px; } }
+.catNote { font: 1.3rem/1.2 'Caveat', cursive; color: #5a3e8c; margin: 6px 0 4px; }
+@media (max-width: 760px) { .cat { width: 96px; bottom: -78px; } }
+@media (prefers-reduced-motion: reduce) { .envelope, .cat, .cat img { animation: none !important; } }

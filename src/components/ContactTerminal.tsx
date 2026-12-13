@@ -1,21 +1,53 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../content'
 import { useStation } from '../lib/station'
 import { Icon } from './Icon'
 import s from './ContactTerminal.module.css'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error' | 'copied'
+type Status = 'idle' | 'sending' | 'sent' | 'handed' | 'error' | 'copied'
+type Post = 'idle' | 'fold' | 'fly' | 'carry' | 'away' | 'return' | 'home'
+const STEPS: [Post, number][] = [['fold', 750], ['fly', 850], ['carry', 3000], ['away', 5000], ['return', 3000], ['home', 0]]
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export function ContactTerminal() {
-  const { play } = useStation()
+  const { play, animate } = useStation()
   const [form, setForm] = useState({ name: '', email: '', message: '', website: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<Status>('idle')
   const [note, setNote] = useState('')
   const sending = useRef(false)
-  const mode = site.contactMode === 'email' && !site.publicEmail ? 'none' : site.contactMode
+  const mode = site.contactMode === 'web3forms' ? (site.web3formsKey ? 'web3forms' : site.publicEmail ? 'email' : 'none') : site.contactMode === 'email' && !site.publicEmail ? 'none' : site.contactMode
+  const [post, setPost] = useState<Post>('idle')
+  const card = useRef<HTMLDivElement>(null)
+  const cat = useRef<HTMLDivElement>(null)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  /** Fold the postcard, hand it to the cat, and let the cat deliver it. */
+  const deliver = () => {
+    timers.current.forEach(clearTimeout)
+    if (!animate) { setPost('home'); return }
+    const c = card.current?.getBoundingClientRect()
+    const k = cat.current?.getBoundingClientRect()
+    if (c && k) {
+      card.current!.style.setProperty('--dx', `${k.left + k.width * 0.72 - (c.left + c.width / 2)}px`)
+      card.current!.style.setProperty('--dy', `${k.top + k.height * 0.55 - (c.top + c.height / 2)}px`)
+    }
+    let at = 0
+    for (const [step, ms] of STEPS) {
+      timers.current.push(window.setTimeout(() => { setPost(step); if (step === 'carry') play('soft') }, at))
+      at += ms
+    }
+  }
+
+  const reset = () => {
+    timers.current.forEach(clearTimeout)
+    setPost('idle')
+    setStatus('idle')
+    setNote('')
+    setForm({ name: '', email: '', message: '', website: '' })
+  }
 
   const validate = () => {
     const e: Record<string, string> = {}
@@ -48,6 +80,7 @@ export function ContactTerminal() {
       play('error')
       return
     }
+    if (mode === 'web3forms') return sendWeb3()
     if (mode !== 'api') return
     sending.current = true
     setStatus('sending')
@@ -57,11 +90,41 @@ export function ContactTerminal() {
       if (res.status === 202) {
         setStatus('sent')
         play('success')
+        deliver()
       } else {
         const body = await res.json().catch(() => ({}))
         if (res.status === 422 && body.fields) setErrors(body.fields)
         setStatus('error')
         setNote(res.status === 429 ? 'Too many messages in a short time. Please try again in a few minutes.' : res.status === 503 ? 'Message delivery isn’t switched on yet. Your text is still here. Copy it and try again later.' : 'The message didn’t go through. Your text is still here, so you can try again.')
+        play('error')
+      }
+    } catch {
+      setStatus('error')
+      setNote('You seem to be offline. Your text is still here, so you can try again.')
+      play('error')
+    } finally {
+      sending.current = false
+    }
+  }
+
+  const sendWeb3 = async () => {
+    sending.current = true
+    setStatus('sending')
+    setNote('')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ access_key: site.web3formsKey, subject: `New postcard from ${form.name.trim()} via Sruthi FM`, from_name: 'Sruthi FM', name: form.name.trim(), email: form.email.trim(), message: form.message.trim(), botcheck: form.website }),
+      })
+      const body = (await res.json().catch(() => ({}))) as { success?: boolean }
+      if (res.ok && body.success) {
+        setStatus('sent')
+        play('success')
+        deliver()
+      } else {
+        setStatus('error')
+        setNote('The postcard didn’t go through. Your text is still here, so you can try again.')
         play('error')
       }
     } catch {
@@ -86,13 +149,20 @@ export function ContactTerminal() {
   )
 
   return (
-    <div className={s.card} data-sent={status === 'sent' || undefined}>
+    <div className={s.card} ref={card} data-post={post} data-sent={status === 'sent' || status === 'handed' || undefined}>
+      <div className={s.envelope} aria-hidden="true"><span className={s.flap} /><span className={s.seal} /></div>
       <div className={s.paper}>
         <form className={s.form} onSubmit={submit} noValidate aria-describedby="ct-mode">
-          {status === 'sent' ? (
+          {status === 'sent' || status === 'handed' ? (
             <div className={s.done} role="status">
-              <p className={s.doneTitle}>Postcard sent!</p>
-              <p>Thanks, {form.name.trim()}. Sruthi will reply to {form.email.trim()}.</p>
+              <p className={s.doneTitle}>{status === 'sent' ? 'Postcard sent!' : 'Postcard ready to post!'}</p>
+              {status === 'sent' ? (
+                <p>Thanks, {form.name.trim()}. Your message reached Sruthi, and she’ll reply to {form.email.trim()}.</p>
+              ) : (
+                <p>Thanks, {form.name.trim()}. Your email app opened with the postcard filled in. Press send there and it goes straight to Sruthi.</p>
+              )}
+              <p className={s.catNote}>{post === 'away' ? 'The mail cat is out on delivery…' : post === 'home' ? 'The mail cat is back at its post.' : 'Handing it to the mail cat…'}</p>
+              <button type="button" className={s.copy} onClick={reset}>Write another</button>
             </div>
           ) : (
             <>
@@ -104,14 +174,14 @@ export function ContactTerminal() {
                 <input id="ct-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
               </div>
               <div className={s.actions}>
-                {mode === 'api' && (
+                {(mode === 'api' || mode === 'web3forms') && (
                   <button type="submit" className={s.send} disabled={status === 'sending'} aria-busy={status === 'sending'}>
                     <Icon name="send" size={18} /> {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden="true">→</span>
                   </button>
                 )}
                 {mode === 'email' && (
                   <>
-                    <a className={s.send} href={`mailto:${site.publicEmail}?subject=${encodeURIComponent('Hello from Sruthi FM')}&body=${encodeURIComponent(draft())}`} onClick={(e) => { if (!validate()) { e.preventDefault(); play('error') } else play('confirm') }}>
+                    <a className={s.send} href={`mailto:${site.publicEmail}?subject=${encodeURIComponent('Hello from Sruthi FM')}&body=${encodeURIComponent(draft())}`} onClick={(e) => { if (!validate()) { e.preventDefault(); play('error') } else { play('confirm'); setStatus('handed'); deliver() } }}>
                       <Icon name="send" size={18} /> Send <span aria-hidden="true">→</span>
                     </a>
                     <button type="button" className={s.copy} onClick={() => copy(site.publicEmail, 'Address')}>Copy address</button>
@@ -122,7 +192,7 @@ export function ContactTerminal() {
                 )}
               </div>
               <p id="ct-mode" className={s.mode}>
-                {mode === 'api' && 'Messages go straight to Sruthi.'}
+                {(mode === 'api' || mode === 'web3forms') && 'Your postcard goes straight to Sruthi’s inbox.'}
                 {mode === 'email' && 'Send opens your own email app with the postcard filled in.'}
                 {mode === 'none' && 'Direct delivery isn’t connected yet. Copy your message and keep it for later.'}
               </p>
@@ -145,6 +215,9 @@ export function ContactTerminal() {
             <path d="M22 76 h56" />
           </svg>
         </div>
+      </div>
+      <div className={s.cat} ref={cat} aria-hidden="true">
+        <img className="sprite" src={post === 'carry' ? '/art/mail.webp' : post === 'return' ? '/art/walk.webp' : '/art/sleep.webp'} alt="" width={512} height={512} />
       </div>
     </div>
   )

@@ -73,3 +73,9 @@ Unknown URLs show the "Off frequency" page, but with an SPA fallback the server 
 * `e2e/perf.mjs` (390×844, 4× CPU slowdown, ~1.6 Mbps, 150 ms latency, local preview server): LCP about 1.9 to 2.1 s, CLS 0.029. That is a local approximation, not a field measurement.
 
 Not tested: real phones and iOS Safari, 200% zoom by hand, screen readers, the connected AI and mail providers (only covered by unit tests with mocked providers), and Vercel deployment itself.
+
+## Postcard delivery
+
+`VITE_CONTACT_MODE=email` opens the visitor's own email app. For real sending, set
+`VITE_CONTACT_MODE=web3forms` and `VITE_WEB3FORMS_KEY` in Vercel (Settings > Environment Variables),
+then redeploy. The page only says "Postcard sent!" after Web3Forms confirms delivery.

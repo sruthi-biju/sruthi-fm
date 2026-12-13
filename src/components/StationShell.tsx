@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useSearchParams } from 'react-router-dom'
 import { hasDrafts, site } from '../content'
+import { useMotion } from '../lib/motion'
 import { useStation } from '../lib/station'
 import { askOpener, useOpenAsk } from '../lib/ask'
 import { Icon } from './Icon'
@@ -20,6 +21,8 @@ export function StationShell() {
   const { soundOn, setSoundOn, paused, setPaused, play } = useStation()
   const [params, setParams] = useSearchParams()
   const location = useLocation()
+  const { animate: motionOn } = useStation()
+  useMotion(location.pathname, motionOn)
   const askOpen = params.get('ask') === '1'
   const openAskParam = useOpenAsk()
   const [menuOpen, setMenuOpen] = useState(false)

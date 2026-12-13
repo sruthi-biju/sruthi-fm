@@ -1,7 +1,9 @@
 import type { Project } from '../content/types'
 
 export interface GuideLink { label: string; href: string }
-export interface GuideAnswer { answer: string; links: GuideLink[]; matched: boolean }
+export interface GuideAnswer { answer: string; links: GuideLink[]; matched: boolean; intent?: 'weather' }
+
+export interface ContactInfo { phone?: string; email?: string; linkedin?: string }
 
 export const SUGGESTIONS = ['How does Finwoven handle a correction?', 'Can I explore Career Atlas without a camera?', 'Which project features a fox tailor?']
 
@@ -25,8 +27,36 @@ const KEYWORDS: [string, string[]][] = [
 const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const has = (q: string, words: string[]) => words.some((w) => new RegExp(`\\b${esc(w)}`).test(q))
 
-export function localAnswer(question: string, projects: Project[]): GuideAnswer {
-  const q = question.toLowerCase()
+const SMALL_TALK: [RegExp, string][] = [
+  [/^(hi|hey+|hello|hiya|yo|hola|namaste|good (morning|afternoon|evening))\b/, 'Hey there! Welcome to 88.4. I can show you the robot, find a brand identity or explain how a project works. What sounds fun?'],
+  [/\bhow are (you|u)\b|\bhow'?s it going\b|\bwhat'?s up\b|\bsup\b/, 'I’m good, thanks! It’s a quiet night at the station and the cat is asleep on the TV. What would you like to see?'],
+  [/\b(who|what) are (you|u)\b|\bare you (real|human|an? ai|a bot)\b|\byour name\b/, 'I’m Mini Sruthi, the station’s pocket guide. I’m not an AI chatbot. I match your question to answers Sruthi wrote and approved, right here in your browser.'],
+  [/\b(thanks|thank you|thx|ty|cheers)\b/, 'Anytime! Shout if you want to see something else.'],
+  [/\b(bye|goodbye|see (you|ya)|good night|gn)\b/, 'Bye for now! The station stays on air whenever you want to come back.'],
+  [/\bjoke\b|\bmake me laugh\b/, 'Why did the robot go to therapy? It had too many unresolved dependencies. Sruthi’s robot only needed a better blink.'],
+  [/\b(what can you do|help|what do you know)\b/, 'I know Sruthi’s projects, her background and how to reach her. Try asking about the robot, xed7, Career Atlas or her contact details.'],
+  [/\bwhat time\b|\btime is it\b/, 'TIME'],
+  [/\b(love|like) (you|this|the site)\b|\b(cool|awesome|nice|amazing|beautiful) (site|website|portfolio)\b/, 'That makes my pixels glow. Thank you! Sruthi built the station herself, so she’ll love hearing it too.'],
+  [/\b(favou?rite|fav) (colou?r)\b/, 'Probably the coral pink on the station buttons. Or maybe the lime in Bytenora.'],
+]
+
+function smallTalk(q: string): GuideAnswer | null {
+  if (/\bweather\b|\braining\b|\btemperature\b|\bhot outside\b|\bcold outside\b/.test(q)) {
+    return { answer: 'I can check Kochi for you.', links: [], matched: true, intent: 'weather' }
+  }
+  for (const [re, a] of SMALL_TALK) {
+    if (!re.test(q)) continue
+    if (a === 'TIME') {
+      const t = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
+      return { answer: `It’s ${t} in Kochi, where the station broadcasts from.`, links: [], matched: true }
+    }
+    return { answer: a, links: [], matched: true }
+  }
+  return null
+}
+
+export function localAnswer(question: string, projects: Project[], contact: ContactInfo = {}): GuideAnswer {
+  const q = question.toLowerCase().trim()
   const titleHit = projects.find((p) => q.includes(p.slug.replace(/-/g, ' ')) || q.includes(p.title.toLowerCase()) || (p.shortTitle && q.includes(p.shortTitle.toLowerCase())))
   if (titleHit) {
     return {
@@ -35,9 +65,17 @@ export function localAnswer(question: string, projects: Project[]): GuideAnswer 
       matched: true,
     }
   }
-  if (has(q, ['contact', 'reach', 'email', 'hire', 'mail', 'message', 'talk to', 'linkedin', 'github', 'instagram'])) {
-    return { answer: 'The contact page has Sruthi’s email, GitHub, LinkedIn and Instagram, and a form that opens your email app.', links: [{ label: 'Open contact', href: '/contact' }], matched: true }
+  if (has(q, ['contact', 'reach', 'email', 'hire', 'mail', 'message', 'talk to', 'linkedin', 'phone', 'number', 'call', 'whatsapp', 'get in touch'])) {
+    const bits = [contact.phone && `phone ${contact.phone}`, contact.email && `email ${contact.email}`, contact.linkedin && 'LinkedIn'].filter(Boolean)
+    const links: GuideLink[] = []
+    if (contact.phone) links.push({ label: 'Call', href: `tel:${contact.phone.replace(/\s/g, '')}` })
+    if (contact.email) links.push({ label: 'Email', href: `mailto:${contact.email}` })
+    if (contact.linkedin) links.push({ label: 'LinkedIn', href: contact.linkedin })
+    links.push({ label: 'Send a postcard', href: '/contact' })
+    return { answer: bits.length ? `You can reach Sruthi by ${bits.join(', ').replace(/, ([^,]*)$/, ' or $1')}.` : 'The contact page has the current way to reach Sruthi.', links, matched: true }
   }
+  const chat = smallTalk(q)
+  if (chat) return chat
   for (const [slug, words] of KEYWORDS) {
     if (!has(q, words)) continue
     const p = projects.find((x) => x.slug === slug)

@@ -130,7 +130,7 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
   }
 
   const savedFallback = (q: string) => {
-    const a = localAnswer(q, projects)
+    const a = localAnswer(q, projects, { phone: site.phone, email: site.publicEmail, linkedin: site.linkedin })
     setMsgs((m) => [...m, { id: Date.now(), from: 'mini', text: `From my saved answers: ${a.answer}`, links: a.links }])
   }
 
@@ -176,7 +176,9 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
                   <p>{m.text}</p>
                   {m.links && m.links.length > 0 && (
                     <div className={s.links}>
-                      {m.links.map((l) => <Link key={l.href + l.label} to={l.href} className={s.linkBtn}>{l.label} <Icon name="arrow" size={14} /></Link>)}
+                      {m.links.map((l) => /^(https?:|mailto:|tel:)/.test(l.href)
+                        ? <a key={l.href + l.label} href={l.href} className={s.linkBtn} rel="noopener" target={l.href.startsWith('http') ? '_blank' : undefined}>{l.label} <Icon name="arrow" size={14} /></a>
+                        : <Link key={l.href + l.label} to={l.href} className={s.linkBtn}>{l.label} <Icon name="arrow" size={14} /></Link>)}
                     </div>
                   )}
                   {m.retry && (

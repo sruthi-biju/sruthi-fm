@@ -93,7 +93,7 @@ export default function WorkPage() {
             <span>#</span><span>Project</span><span>Category</span><span />
           </li>
           {results.map((p, i) => (
-            <li key={p.slug} className={s.row}>
+            <li key={p.slug} className={s.row} data-spot>
               <span className={s.num}>{String(i + 1).padStart(2, '0')}</span>
               <span className={s.thumb}><Cover project={p} size="s" /></span>
               <span className={s.info}>

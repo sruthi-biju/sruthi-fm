@@ -5,22 +5,48 @@
   "title": "Bytenora",
   "kind": "Brand identity for a tech studio",
   "summary": "A blocky monogram and lowercase wordmark in acid lime, with a separate colour for software and for hardware.",
-  "tags": ["branding", "logo", "identity", "mascot"],
+  "tags": [
+    "branding",
+    "logo",
+    "identity",
+    "mascot"
+  ],
   "role": "Brand design",
-  "focus": ["One main colour for the brand.", "A software colour and a hardware colour so each side of the business is easy to tell apart."],
+  "focus": [
+    "One main colour for the brand.",
+    "A software colour and a hardware colour so each side of the business is easy to tell apart."
+  ],
   "decisions": [
     "Lime is the main colour, violet marks software and orange marks hardware. Each works on cream and on near-black.",
     "The monogram stands up on its own as a small company mascot.",
     "Business cards carry the lime bar and monogram onto a dark, blurred background."
   ],
-  "theme": { "bg": "#0c0b13", "ink": "#f3f0e9", "paper": "#141220", "accent": "#c8fe44", "font": "sans" },
+  "theme": {
+    "bg": "#0c0b13",
+    "ink": "#f3f0e9",
+    "paper": "#141220",
+    "accent": "#c8fe44",
+    "font": "sans"
+  },
   "sections": [
-    { "id": "identity", "label": "Identity", "plates": ["Logo, colours and cards"] }
+    {
+      "id": "identity",
+      "label": "Identity",
+      "plates": [
+        "Logo, colours and cards"
+      ]
+    }
   ],
   "media": [
-    { "src": "/work/bytenora/identity.webp", "alt": "Bytenora brand sheet: colour swatches, the lime monogram and wordmark, lockups in lime, violet and orange labelled main, software and hardware colour, a mascot drawn from the monogram and two business card mockups.", "caption": "Logo, colours and cards", "width": 982, "height": 677 }
+    {
+      "src": "/work/bytenora/identity.webp",
+      "alt": "Bytenora brand sheet: colour swatches, the lime monogram and wordmark, lockups in lime, violet and orange labelled main, software and hardware colour, a mascot drawn from the monogram and two business card mockups.",
+      "caption": "Logo, colours and cards",
+      "width": 982,
+      "height": 677
+    }
   ],
   "chatAnswer": "Sruthi designed the Bytenora identity: a lime monogram and wordmark, with violet for software and orange for hardware.",
   "approved": true,
-  "chatApproved": false
+  "chatApproved": true
 }

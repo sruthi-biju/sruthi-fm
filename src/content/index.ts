@@ -42,8 +42,10 @@ export const site = {
   about: [
     'I’m an AI Engineer at TCS. In our AI enablement programme, I take a use case from a stakeholder, design a solution, build a proof of concept and present it back to them.',
     'College also gave me a lot of practice in front of people. I volunteered with IEEE and our campus communities, led design teams and helped organise technical events. I’ve trained and spoken to audiences of more than 500 people.',
-    'I’ve worked on branding for SIVA Robotics & Automation Pvt. Ltd., Bytenora, XED7 and Arc Story Design. Away from the engineering work, I make short videos, collect stories and read about psychology and mental wellbeing.',
+    'I’ve worked on branding for SIVA Robotics & Innovations, Bytenora, XED7 and Arc Story Design. Away from the engineering work, I make short videos, collect stories and read about psychology and mental wellbeing.',
   ],
+  phone: '+91 83019 45116',
+  linkedin: 'https://www.linkedin.com/in/sruthibiju-/',
   cta: 'Have a project in mind? Tell me what you want someone to notice first.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/sruthi-biju' },
@@ -61,7 +63,9 @@ export const site = {
     { when: 'Dec 2026', label: 'AI engineering', detail: 'My role is now AI Engineer. During AI enablement training I design and build proofs of concept for stakeholder use cases, then present the results to the people who brought us the problem.' },
   ],
   publicEmail: (import.meta.env.VITE_PUBLIC_EMAIL ?? '').trim(),
-  contactMode: (import.meta.env.VITE_CONTACT_MODE ?? 'none') as 'none' | 'email' | 'api',
+  contactMode: (import.meta.env.VITE_CONTACT_MODE ?? 'none') as 'none' | 'email' | 'api' | 'web3forms',
+  /** Web3Forms access key. Public by design: it only lets visitors send mail to Sruthi. */
+  web3formsKey: (import.meta.env.VITE_WEB3FORMS_KEY ?? '').trim(),
   askMode: (import.meta.env.VITE_ASK_MODE ?? 'local') as 'local' | 'connected',
   siteUrl: (import.meta.env.VITE_SITE_URL ?? '').trim(),
 }
