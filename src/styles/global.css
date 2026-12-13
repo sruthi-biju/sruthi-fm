@@ -115,11 +115,11 @@ html[data-motion='paused'] .ambient, html[data-motion='paused'] .ambient * { ani
 
 /* ---- smooth motion ---- */
 html { scroll-behavior: smooth; }
-main .page { animation: pageIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes pageIn { from { opacity: 0; translate: 0 14px; } }
-[data-rv] { transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rv-d, 0ms), translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rv-d, 0ms); }
-[data-rv='0'] { opacity: 0; translate: 0 22px; }
-.btn { translate: var(--tx, 0) var(--ty, 0); transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.18s, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+main .page { animation: pageIn 0.35s ease-out both; }
+@keyframes pageIn { from { opacity: 0; } }
+[data-rv] { transition: opacity 0.5s ease-out var(--rv-d, 0ms), translate 0.5s ease-out var(--rv-d, 0ms); }
+[data-rv='0'] { opacity: 0; translate: 0 10px; }
+.btn { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.2s ease-out; }
 [data-spot] { position: relative; isolation: isolate; }
 [data-spot]::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(118 255 224 / 0.16), transparent 70%); }
