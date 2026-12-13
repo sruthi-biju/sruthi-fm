@@ -1,63 +1,70 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { ClawMachine, type Prize } from '../components/ClawMachine'
 import { byCategory, projectPath } from '../content'
 import { useMeta } from '../lib/useMeta'
 import { useStation } from '../lib/station'
-import s from './SideQuestsPage.module.css'
+import { ModelCanvas } from '../three/ModelCanvas'
+import type { Stage } from '../three/stage'
+import s from '../three/scenes.module.css'
 
-const COLORS = ['#ff89bd', '#76ffe0', '#ffe795', '#b9a5ff']
+interface Quest { slug: string; title: string; kind: string; href: string; letter: string }
+
+/**
+ * Capsules in the 3D machine, row-major: film, basket, book, flask, code, pencil, controller, leaf, star.
+ * Only capsules that match a real side quest can be drawn.
+ */
+const CAPSULE: Record<number, string> = { 0: 'sonderfolk', 3: 'dead-air', 4: 'dead-air', 6: 'dead-air', 7: 'pixel-garden' }
 
 export default function SideQuestsPage() {
   useMeta('Side quests', 'Animated stories, a pixel garden and a rooftop ASCII game from Sruthi FM.')
-  const { tune } = useStation()
-  const list = [
-    ...byCategory('side-quests').map((p) => ({ slug: p.slug, title: p.shortTitle ?? p.title, kind: p.kind, href: projectPath(p), icon: p.icon ?? 'star' })),
-    { slug: 'pixel-garden', title: 'Pixel garden', kind: 'Trees you can shake', href: '/side-quests/pixel-garden', icon: 'tree' },
-    { slug: 'dead-air', title: 'Dead Air', kind: 'Rooftop ASCII game', href: '/side-quests/dead-air', icon: 'at' },
+  const { reducedMotion, play, tune } = useStation()
+  const quests: Quest[] = [
+    ...byCategory('side-quests').map((p) => ({ slug: p.slug, title: p.shortTitle ?? p.title, kind: p.kind, href: projectPath(p), letter: (p.shortTitle ?? p.title)[0] })),
+    { slug: 'pixel-garden', title: 'Pixel garden', kind: 'Trees you can shake', href: '/side-quests/pixel-garden', letter: 'P' },
+    { slug: 'dead-air', title: 'Dead Air', kind: 'Rooftop ASCII game', href: '/side-quests/dead-air', letter: 'D' },
   ]
-  const prizes: Prize[] = list.map((q, i) => ({ ...q, color: COLORS[i % COLORS.length], x: 0.34 + (i * 0.56) / Math.max(1, list.length - 1) }))
-  const [prize, setPrize] = useState<Prize | null>(null)
-  const [note, setNote] = useState('')
+  const stage = useRef<Stage | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [won, setWon] = useState<Quest | null>(null)
+  const choices = Object.keys(CAPSULE).map(Number).filter((i) => quests.some((q) => q.slug === CAPSULE[i]))
+
+  const spin = async () => {
+    if (busy) return
+    setBusy(true); setWon(null); play('click')
+    let idx: number
+    if (stage.current) idx = await stage.current.spin(choices, reducedMotion)
+    else idx = choices[Math.floor(Math.random() * choices.length)]
+    const q = quests.find((x) => x.slug === CAPSULE[idx]) ?? quests[0]
+    setWon(q); setBusy(false); play('success')
+  }
 
   return (
-    <div className={`page ${s.page}`}>
-      <div className="night-bg" />
-      <header className={s.head}>
-        <span className="eyebrow">101.7 FM</span>
-        <h1 className="title-xl">Side quests</h1>
-        <p className={s.intro}>Stories, a garden and one small game. Steer the claw over a prize and drop it, or pick from the list.</p>
-      </header>
-      <div className={s.layout}>
-        <ClawMachine prizes={prizes} onWin={(p, n) => { setPrize(p); setNote(n) }} />
-        <div className={s.side}>
-          <div className={s.result} role="status" aria-live="polite">
-            {prize ? (
-              <>
-                <span className="eyebrow">You won</span>
-                <h2>{prize.title}</h2>
-                <p>{prize.kind}</p>
-                <Link to={prize.href} className="btn" onClick={() => prize.slug === 'dead-air' && tune('dead-air')}>Open {prize.title} <Icon name="arrow" /></Link>
-              </>
-            ) : (
-              <p className={s.wait}>{note || 'The machine is stocked. Your prize rolls out of the chute.'}</p>
-            )}
-          </div>
-          <h2 className={s.listTitle}>Everything in the machine</h2>
-          <ul className={s.list}>
-            {prizes.map((q) => (
+    <div className={s.full}>
+      <section className={`${s.stage} ${s.quests}`} style={{ backgroundImage: 'url(/3d/station.webp)' }} aria-labelledby="quest-title">
+        <ModelCanvas kind="quests" reduced={reducedMotion} onStage={(st) => (stage.current = st)} onHit={() => spin()} label="A 3D gacha capsule machine on a rainy station platform" />
+        <div className={s.menu}>
+          <h1 id="quest-title" className={`${s.title} ${s.sign}`}>✦ Side quests ✦</h1>
+          <ul className={s.choices} aria-label="Side quests">
+            {quests.map((q) => (
               <li key={q.slug}>
-                <Link to={q.href} className={s.item} data-spot onClick={() => q.slug === 'dead-air' && tune('dead-air')}>
-                  <span className={s.ball} style={{ background: q.color }}><Icon name={q.icon} size={22} /></span>
-                  <span><strong>{q.title}</strong><small>{q.kind}</small></span>
-                  <Icon name="arrow" />
+                <Link to={q.href} className={s.choice} onClick={() => q.slug === 'dead-air' && tune('dead-air')}>
+                  <b aria-hidden="true">{q.letter}</b>{q.title}<span className={s.chev} aria-hidden="true">›</span>
                 </Link>
               </li>
             ))}
           </ul>
+          <button type="button" className={s.draw} onClick={spin} disabled={busy}>{busy ? 'Turning…' : 'Turn the dial +'}</button>
+          <div className={s.result} role="status" aria-live="polite">
+            {won && (
+              <>
+                <span>You drew <strong>{won.title}</strong>. {won.kind}.</span>
+                <Link to={won.href} className={s.go} onClick={() => won.slug === 'dead-air' && tune('dead-air')}>Open <Icon name="arrow" /></Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

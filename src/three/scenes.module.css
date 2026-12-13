@@ -1,0 +1,78 @@
+/* Full-bleed 3D scene pages: Tech, Branding, Side quests. Text is never animated here. */
+.full { width: 100%; }
+.scroller { height: calc(220svh - var(--header-h)); position: relative; }
+.scroller[data-reduced] { height: auto; }
+.stage {
+  position: relative; height: calc(100svh - var(--header-h)); min-height: 520px; overflow: hidden; isolation: isolate;
+  background: #0d1023 center / cover no-repeat;
+}
+.scroller > .stage { position: sticky; top: var(--header-h); }
+
+.menu { position: absolute; z-index: 2; top: 50%; left: 5%; translate: 0 -50%; width: min(30%, 400px); }
+.title { font: 400 clamp(2.4rem, 5vw, 4.8rem)/1 var(--font-pixel); color: #fff2dd; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 4px solid #49e6d8; text-shadow: 3px 4px 0 #271631; }
+.title em { font-style: normal; color: #54eddb; }
+
+.choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.choice {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 16px;
+  font: 400 clamp(1rem, 1.6vw, 1.5rem)/1.1 var(--font-pixel); color: #fff4ec; text-decoration: none;
+  background: rgb(13 20 44 / 0.92); border: 2px solid #76eeed; border-radius: 10px;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+.choice:hover, .choice:focus-visible, .choice[data-on] { background: #62efdb; color: #071f31; }
+.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.choice b { font: 700 1rem/1 var(--font-mono); color: #e799a5; min-width: 1.2em; }
+.choice:hover b, .choice:focus-visible b { color: #6b1d3a; }
+.chev { margin-left: auto; }
+
+.control { margin-top: 20px; }
+.control input { width: 100%; accent-color: #61f1df; cursor: ew-resize; margin: 0 0 10px; }
+.readout { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 0.95rem/1.2 var(--font-mono); letter-spacing: 0.08em; color: #9dfaea; }
+.toggle { min-height: 40px; padding: 6px 12px; font: 400 0.95rem/1 var(--font-pixel); color: #071f31; background: #ffe795; border: 2px solid #000; border-radius: 8px; cursor: pointer; }
+.toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.note { position: absolute; z-index: 2; right: 3%; bottom: 3%; margin: 0; padding: 6px 12px; background: rgb(13 20 44 / 0.85); border-radius: 8px; font: 0.95rem/1.3 var(--font-mono); color: #cfe9ff; }
+.note a { color: #76ffe0; }
+
+/* Branding */
+.boxed { position: absolute; z-index: 2; left: 3%; top: 6%; margin: 0; padding: 12px 25px; background: rgb(21 20 43 / 0.96); font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
+.caption { position: absolute; z-index: 2; left: 50%; bottom: 3%; translate: -50% 0; margin: 0; padding: 10px 18px; background: rgb(23 22 50 / 0.94); border-radius: 8px; font: 400 1.15rem/1.2 var(--font-pixel); white-space: nowrap; color: #fff2dd; }
+.caption a { color: #ffefdc; text-decoration: underline; text-underline-offset: 4px; }
+.caption a:hover { color: #65ffe4; }
+
+/* Side quests */
+.quests .menu { left: auto; right: 7%; width: min(36%, 460px); }
+.sign { font-size: clamp(1.9rem, 3.6vw, 3.6rem); color: #ffc7a8; background: rgb(18 21 43 / 0.93); padding: 12px; text-align: center; border: 2px solid #76eeed; border-radius: 18px; }
+.draw { display: block; width: 100%; margin-top: 12px; min-height: 52px; font: 400 clamp(1rem, 1.6vw, 1.45rem)/1 var(--font-pixel); color: #ffce99; background: #341946; border: 2px solid #76eeed; border-radius: 10px; cursor: pointer; transition: background-color 0.2s ease-out; }
+.draw:hover:not(:disabled) { background: #4a2462; }
+.draw:disabled { opacity: 0.7; cursor: progress; }
+.draw:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.result { min-height: 3.2em; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 4px; color: #fff2dd; text-shadow: 0 1px 3px #000; }
+.result:empty { visibility: hidden; }
+.go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #62efdb; color: #071f31; border-radius: 8px; font: 400 1rem/1 var(--font-pixel); text-decoration: none; text-shadow: none; }
+
+/* Below the fold */
+.after { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 56px) 72px; }
+.after h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--yellow); margin: 0 0 20px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { display: grid; gap: 10px; align-content: start; height: 100%; padding: 18px; background: #17112e; border: 2px solid #2f2552; color: var(--paper); text-decoration: none; transition: border-color 0.2s ease-out; }
+.card:hover, .card:focus-visible { border-color: var(--teal); }
+.card strong { font: 400 1.35rem/1.15 var(--font-pixel); color: #fff2dd; }
+.card > span:not(:global(.chip)) { color: var(--muted); line-height: 1.5; }
+.card .more { color: var(--teal); display: inline-flex; gap: 6px; align-items: center; margin-top: auto; }
+
+@media (max-width: 720px) {
+  .stage { min-height: 600px; }
+  .menu, .quests .menu { left: 5%; right: 5%; width: auto; top: auto; bottom: 3%; translate: none; }
+  .title { font-size: 1.9rem; margin: 0 0 8px; padding-bottom: 6px; }
+  .choices { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choice { font-size: 0.95rem; min-height: 44px; padding: 6px 10px; }
+  .chev { display: none; }
+  .control { margin-top: 10px; }
+  .readout { font-size: 0.75rem; }
+  .boxed { top: 4%; left: 5%; font-size: 1.9rem; padding: 6px 12px; }
+  .caption { bottom: 4%; font-size: 1rem; white-space: normal; text-align: center; width: 90%; }
+  .sign { font-size: 1.6rem; padding: 6px; }
+  .note { display: none; }
+  .draw { min-height: 46px; }
+}

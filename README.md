@@ -79,3 +79,12 @@ Not tested: real phones and iOS Safari, 200% zoom by hand, screen readers, the c
 `VITE_CONTACT_MODE=email` opens the visitor's own email app. For real sending, set
 `VITE_CONTACT_MODE=web3forms` and `VITE_WEB3FORMS_KEY` in Vercel (Settings > Environment Variables),
 then redeploy. The page only says "Postcard sent!" after Web3Forms confirms delivery.
+
+## 3D scenes (Tech, Branding, Side quests)
+
+The foregrounds come from Sruthi's Three.js asset kit. Models live in `public/3d/*.glb` (textures recompressed to WebP with gltf-transform), backdrops in `public/3d/{lab,studio,station}.webp`, and still posters in `public/3d/poster-*.webp` for loading and for browsers without WebGL 2. `src/three/stage.ts` builds each scene and is lazy-loaded, so `three` only downloads on these pages.
+
+- Tech: the head separates as you scroll (sticky stage in a taller wrapper). The slider and "Take it apart" button drive the same progress. With reduced motion the page does not scroll-scrub; use the slider.
+- Branding: clicking a book opens XED7 or Arc Story Design. Text links sit under the desk.
+- Side quests: "Turn the dial" spins the gacha and only draws capsules that map to real quests (film: Sonderfolk, flask/code/controller: Dead Air, leaf: Pixel garden).
+- The head is a stylised illustration, not an engineering model of the capstone robot.

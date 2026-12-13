@@ -10,7 +10,7 @@ ok   zero results message shows
 ok   query survives Back
 ok   Mini Sruthi answers a suggested question locally
 ok   Close removes only ask param and returns focus
-ok   Claw machine wins a side quest by keyboard
+ok   Gacha dial draws a side quest by keyboard
 ok   Storm strips leaves in the pixel garden
 ok   game: arrows + S restore first signal
 ok   game: completion shows ON AIR with Back to studio and Replay
