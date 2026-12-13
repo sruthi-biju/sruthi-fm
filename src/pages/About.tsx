@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { StoryViewer } from '../components/StoryViewer'
 import { site } from '../content'
-import { stories } from '../content/lane'
+import { posts, stories } from '../content/lane'
 import { useMeta } from '../lib/useMeta'
 import s from './About.module.css'
 
@@ -18,7 +18,7 @@ export default function About() {
   const [seen, setSeen] = useState(readSeen)
   const [story, setStory] = useState<number | null>(null)
   const postId = params.get('post')
-  const postIndex = stories.findIndex((x) => x.id === postId)
+  const postIndex = posts.findIndex((x) => x.id === postId)
   // Highlights play oldest-first, like walking the street; the rooftop welcome goes first.
   const reel = [stories[stories.length - 1], ...stories.slice(0, -1).reverse()]
 
@@ -54,7 +54,7 @@ export default function About() {
             <Link to="/about/walk" className="btn small teal">Walk my timeline <Icon name="arrow" size={14} /></Link>
           </div>
           <ul className={s.stats} aria-label="Profile stats">
-            <li><strong>{stories.length}</strong> posts</li>
+            <li><strong>{posts.length}</strong> posts</li>
             <li><strong>8</strong> shops on the walk</li>
             <li><strong>88.4</strong> FM</li>
           </ul>
@@ -84,10 +84,10 @@ export default function About() {
 
       {tab === 'posts' ? (
         <ul className={s.grid} role="tabpanel" aria-label="Posts">
-          {stories.map((x) => (
+          {posts.map((x) => (
             <li key={x.id}>
               <button type="button" className={s.tile} onClick={() => openPost(x.id)} aria-label={`${x.title}, ${x.when}`}>
-                <img src={x.image} alt={x.alt} loading="lazy" />
+                <img src={x.image} alt={x.alt} loading="lazy" style={x.focus ? { objectPosition: x.focus } : undefined} />
                 {x.photo && <span className={s.photoTag}>Photo</span>}
                 <span className={s.hover}><strong>{x.title}</strong><small>{x.when}</small></span>
               </button>
@@ -116,7 +116,7 @@ export default function About() {
       </section>
 
       {postIndex >= 0 && (
-        <StoryViewer list={stories} index={postIndex} mode="post" onIndex={(i) => openPost(stories[i].id)} onClose={() => openPost(null)} />
+        <StoryViewer list={posts} index={postIndex} mode="post" onIndex={(i) => openPost(posts[i].id)} onClose={() => openPost(null)} />
       )}
       {story !== null && (
         <StoryViewer list={reel} index={story} mode="story" onIndex={setStory} onClose={() => setStory(null)} />

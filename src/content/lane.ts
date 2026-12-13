@@ -13,6 +13,8 @@ export interface Story {
   alt: string
   shop?: { name: string; slot: number }
   link?: { label: string; href: string }
+  /** CSS object-position for the square grid crop. */
+  focus?: string
 }
 
 const T = Object.fromEntries(site.timeline.map((t) => [t.label, t]))
@@ -33,3 +35,16 @@ export const stories: Story[] = [
 
 export const shops = stories.filter((s) => s.shop).sort((a, b) => a.shop!.slot - b.shop!.slot)
 export const findStory = (id?: string | null) => stories.find((s) => s.id === id)
+
+/** Real photos Sruthi shared. They only appear in the profile grid; the timeline and the walk keep the illustrations. */
+export const photoPosts: Story[] = [
+  { id: 'graduation-day', when: T['Graduation'].when, title: 'Graduation day', caption: 'Robotics and Automation, 2022 to 2026 batch, Adi Shankara Institute of Engineering and Technology.', tag: 'Grad', image: '/photos/graduation.webp', photo: true, alt: 'Sruthi in a red and gold turban giving a thumbs up and holding a congratulations memento', focus: 'center 30%' },
+  { id: 'akrasc-team', when: 'Jan 2026', title: 'AKRASC 2025 wrap-up', caption: 'With the student leadership team of IEEE RAS Kerala Chapter at the grand wrap-up of the All Kerala Robotics and Automation Society Conclave.', tag: 'IEEE RAS', image: '/photos/akrasc.webp', photo: true, alt: 'Sruthi sitting on a stage with nine teammates, each holding a rose, under two AKRASC 2025 screens' },
+  { id: 'drdo-interns', when: T['DRDO CAIR'].when, title: 'Internship days at DRDO CAIR', caption: 'Six months in Bengaluru with my fellow interns.', tag: 'Bengaluru', image: '/photos/drdo.webp', photo: true, alt: 'Sruthi with three fellow interns wearing CAIR intern lanyards' },
+  { id: 'robot-lab', when: 'Robotics lab', title: 'Robotics lab days', caption: 'In the lab with a robot head, all eyes and wires.', tag: 'Robots', image: '/photos/robot-lab.webp', photo: true, alt: 'Sruthi smiling in a lab, holding an animatronic robot head with exposed servos and wiring', focus: 'center 25%' },
+  { id: 'hack-club-talk', when: 'Hack Club', title: 'Speaker at a Hack Club event', caption: 'Speaking at a Hack Club event.', tag: 'Hack Club', image: '/photos/hack-club.webp', photo: true, alt: 'Sruthi smiling in a computer lab full of students', focus: '60% center' },
+  { id: 'makeathon', when: T['Community work'].when, title: 'Assistive Technology Makeathon', caption: 'Volunteering at the Assistive Technology Makeathon by IEEE RAS Kerala Chapter.', tag: 'IEEE', image: '/photos/makeathon.webp', photo: true, alt: 'Sruthi with four others in front of an Assistive Technology Makeathon banner' },
+]
+
+/** The profile grid: newest real photo first, then the shared photos, then the illustrated stories. */
+export const posts: Story[] = [stories[0], ...photoPosts, ...stories.slice(1)]
