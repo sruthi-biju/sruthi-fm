@@ -1,0 +1,38 @@
+.footer {
+  position: relative; z-index: 1; margin-top: auto;
+  border-top: 3px solid #2b2150; background: rgb(12 9 28 / 0.97); color: var(--muted); font-size: 0.95rem;
+  padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 56px) calc(16px + var(--safe-b));
+}
+.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); max-width: 1200px; margin: 0 auto; }
+.brand p { margin: 0 0 8px; }
+.mark { display: inline-flex; align-items: center; gap: 8px; color: var(--paper); text-decoration: none; font: 700 1.35rem/1 var(--font-pixel); margin-bottom: 14px; }
+.freq { font: 1.1rem/1 var(--font-mono); color: var(--teal); }
+.line strong { color: var(--paper); }
+.tag { max-width: 34ch; }
+.cta {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px;
+  background: var(--teal); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 #000; font-weight: 700; text-decoration: none;
+}
+.cta:hover { background: var(--yellow); color: var(--ink); }
+.col h2 { font: 700 0.95rem/1 var(--font-pixel); letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); margin: 4px 0 12px; }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.col .link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.col a, .col .link { color: var(--muted); text-decoration: none; display: inline-flex; min-height: 36px; align-items: center; overflow-wrap: anywhere; }
+.col a:hover, .col .link:hover { color: var(--teal); text-decoration: underline; }
+.base {
+  max-width: 1200px; margin: clamp(28px, 4vw, 44px) auto 0; padding-top: 16px; border-top: 1px solid #2b2150;
+  display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; font-size: 0.875rem;
+}
+.base p { margin: 0; }
+.top { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+.top:hover { color: var(--yellow); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .col:last-child { grid-column: 1 / -1; }
+  .base { flex-direction: column; align-items: flex-start; }
+}

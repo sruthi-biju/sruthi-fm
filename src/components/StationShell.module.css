@@ -34,15 +34,6 @@
 .ask:hover { background: var(--yellow); border-color: var(--yellow); }
 .menuBtn { display: none; }
 .main { flex: 1; outline: none; }
-.footer {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center;
-  padding: 20px clamp(16px, 4vw, 56px) calc(20px + var(--safe-b));
-  border-top: 3px solid #2b2150; background: rgb(16 12 37 / 0.92); color: var(--muted); font-size: 0.95rem;
-}
-.footer p { margin: 0; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.footer a { color: var(--muted); display: inline-flex; min-height: 44px; align-items: center; }
-.footer a:hover { color: var(--yellow); }
 
 @media (max-width: 1180px) {
   .toolLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

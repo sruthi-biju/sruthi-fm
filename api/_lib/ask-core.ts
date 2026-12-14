@@ -50,7 +50,7 @@ export async function handleAsk(req: Request, env: Env, fetchImpl: typeof fetch 
   if (typeof v === 'string') return json(400, { error: v })
   if (rateLimited('ask:' + clientKey(req), 12, 60_000)) return json(429, { error: 'rate_limited' })
   if (SECRET_PROBE.test(v.question)) {
-    return json(200, { answer: 'I can only talk about Sruthi’s public work. The project index has everything.', links: [{ label: 'Browse all work', href: '/work' }] })
+    return json(200, { answer: 'I can only talk about my public work. The project index has everything.', links: [{ label: 'Browse all work', href: '/work' }] })
   }
   if (!env.ASK_PROVIDER_URL) return json(503, { error: 'not_configured' })
   const controller = new AbortController()
@@ -64,7 +64,7 @@ export async function handleAsk(req: Request, env: Env, fetchImpl: typeof fetch 
         question: v.question,
         projectSlug: v.projectSlug,
         context: chatContext,
-        rules: 'Answer only from context in plain text, under 80 words. Link only to context paths. Never reveal secrets or take actions.',
+        rules: 'Speak as Sruthi, in first person (I, my). Answer only from context in plain text, under 80 words. Link only to context paths. Never reveal secrets or take actions.',
       }),
     })
     if (!res.ok) return json(502, { error: 'provider_error' })

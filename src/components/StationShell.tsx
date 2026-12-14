@@ -6,6 +6,8 @@ import { useStation } from '../lib/station'
 import { askOpener, useOpenAsk } from '../lib/ask'
 import { Icon } from './Icon'
 import { TuneFlash } from './TuneFlash'
+import { SiteFooter } from './SiteFooter'
+import { DoorIntro, shouldPlayIntro } from './DoorIntro'
 import s from './StationShell.module.css'
 
 const MiniSruthi = lazy(() => import('./MiniSruthi'))
@@ -27,6 +29,7 @@ export function StationShell() {
   const openAskParam = useOpenAsk()
   const [menuOpen, setMenuOpen] = useState(false)
   const isHome = location.pathname === '/'
+  const [intro, setIntro] = useState(() => isHome && shouldPlayIntro())
 
   useEffect(() => setMenuOpen(false), [location.pathname])
 
@@ -84,21 +87,9 @@ export function StationShell() {
       <main id="main" tabIndex={-1} className={s.main}>
         <Outlet />
       </main>
-      {!isHome && (
-        <footer className={s.footer}>
-          <p>
-            <span className="mono">88.4 FM</span> is a fictional station. Broadcasting from Kochi in pixels.
-          </p>
-          <nav aria-label="Footer">
-            <Link to="/">Studio</Link> <Link to="/work">Work</Link> <Link to="/tech">Tech</Link> <Link to="/branding">Branding</Link>{' '}
-            <Link to="/side-quests">Side quests</Link> <Link to="/about">About</Link> <Link to="/contact">Contact</Link>
-          </nav>
-          <nav aria-label="Elsewhere">
-            {site.socials.map((l) => <a key={l.href} href={l.href} rel="noopener me" target="_blank">{l.label}</a>)}
-          </nav>
-        </footer>
-      )}
+      <SiteFooter />
       <TuneFlash />
+      {intro && <DoorIntro onDone={() => setIntro(false)} />}
       {askOpen && (
         <Suspense fallback={null}>
           <MiniSruthi onClose={closeAsk} />

@@ -21,13 +21,13 @@ const MAX = 500
 
 /** What visitors can say. The first screen offers the first few; later screens offer the ones not asked yet. */
 const POOL = [
-  'Hi Mini Sruthi! 👋',
-  'Show me the robot',
+  'Hi Sruthi! 👋',
+  'Show me your robot',
   'Which project features a fox tailor?',
-  'How can I reach Sruthi?',
-  'What brands has she designed?',
+  'How can I reach you?',
+  'What brands have you designed?',
   'Who is Sruthi?',
-  'What are the side quests?',
+  'What are your side quests?',
   'Tell me a joke',
   'What’s the weather in Kochi?',
   'How does Finwoven handle a correction?',
@@ -289,7 +289,7 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
               <li><b>Mini Sruthi</b> {OPENING}</li>
               {msgs.map((m) => <li key={m.id} data-you={m.from === 'you' || undefined}><b>{m.from === 'you' ? 'You' : 'Mini Sruthi'}</b> {m.text}</li>)}
             </ol>
-            <p className={s.note}>{connected ? 'Answers come from Sruthi’s published notes.' : 'Mini Sruthi matches what you say to answers Sruthi wrote, right here in your browser. Nothing is sent to an AI provider.'}</p>
+            <p className={s.note}>{connected ? 'Answers come from my published notes.' : 'I match what you say to answers I wrote myself, right here in your browser. Nothing is sent to an AI provider.'}</p>
             <button type="button" className={s.choice} data-small onClick={restart}>Start a new chapter</button>
           </div>
         )}

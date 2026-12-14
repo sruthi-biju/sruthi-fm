@@ -44,7 +44,7 @@ async function kochiWeather(signal: AbortSignal): Promise<GuideAnswer> {
     const code = d.current?.weather_code ?? 0
     if (typeof t !== 'number') return fallback
     const sky = WMO.find(([max]) => code <= max)?.[1] ?? 'mixed skies'
-    return { answer: `Right now in Kochi it’s ${Math.round(t)}°C with ${sky}. I can only check Kochi, where the station is. For anywhere else, a weather app knows more than I do.`, links: [], matched: true, mood: code >= 51 ? 'sad' : 'happy' }
+    return { answer: `Right now in Kochi it’s ${Math.round(t)}°C with ${sky}. I can only check Kochi, where my station is. For anywhere else, a weather app knows more than I do.`, links: [], matched: true, mood: code >= 51 ? 'sad' : 'happy' }
   } catch (e) {
     if (signal.aborted) throw new AskError('cancelled')
     return fallback

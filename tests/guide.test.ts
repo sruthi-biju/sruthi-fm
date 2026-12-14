@@ -33,7 +33,7 @@ describe('local guide', () => {
     expect(a.links.map((l) => l.href)).toEqual(['/work', '/contact'])
   })
   it('handles small talk and weather without a project', () => {
-    expect(localAnswer('hey', projects).answer).toMatch(/Welcome to 88.4/)
+    expect(localAnswer('hey', projects).answer).toMatch(/Hi, I’m Sruthi! How are you today/)
     expect(localAnswer('whats the weather like?', projects).intent).toBe('weather')
     expect(localAnswer('thank you!', projects).matched).toBe(true)
   })

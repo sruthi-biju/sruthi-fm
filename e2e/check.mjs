@@ -87,7 +87,7 @@ await page.waitForTimeout(300)
 ;(await page.getByRole('searchbox').inputValue()) === 'identity' ? pass('query survives Back') : fail('query lost on Back')
 // ask drawer preserves params and returns focus
 await page.goto(BASE + '/work?category=tech', { waitUntil: 'networkidle' })
-await page.getByRole('button', { name: 'Ask Mini Sruthi' }).click()
+await page.getByRole('banner').getByRole('button', { name: 'Ask Mini Sruthi' }).click()
 await page.waitForFunction(() => location.search.includes('ask=1'))
 await page.getByRole('dialog').waitFor()
 await page.getByRole('button', { name: 'Which project features a fox tailor?' }).click()
