@@ -15,9 +15,9 @@ const LIGHTS = [
 
 const SCREEN: Record<StationId, { src?: string; label: string }> = {
   home: { label: 'ON AIR' },
-  tech: { src: '/art/robot.webp', label: 'TECH' },
-  branding: { src: '/art/tape.webp', label: 'BRANDING' },
-  'side-quests': { src: '/art/capsule.webp', label: 'SIDE QUESTS' },
+  tech: { src: '/art/robot.webp?v=2', label: 'TECH' },
+  branding: { src: '/art/tape.webp?v=2', label: 'BRANDING' },
+  'side-quests': { src: '/art/capsule.webp?v=2', label: 'SIDE QUESTS' },
   'dead-air': { label: '@' },
 }
 
@@ -69,12 +69,12 @@ export function StudioScene() {
     <section className={s.hero} aria-labelledby="station-title">
       <div className={s.scene} ref={scene} data-animate={animate || undefined}>
         <div className={s.backdrop} aria-hidden="true">
-          <img src="/art/kochi.webp" srcSet="/art/kochi-960.webp 960w, /art/kochi.webp 1672w" sizes="(max-width: 760px) 320px, 100vw" width={1672} height={941} alt="" fetchPriority="high" className={s.city} />
+          <img src="/art/kochi.webp?v=2" srcSet="/art/kochi-960.webp?v=2 960w, /art/kochi.webp?v=2 1672w" sizes="(max-width: 760px) 320px, 100vw" width={1672} height={941} alt="" fetchPriority="high" className={s.city} />
           {LIGHTS.map(([x, y], i) => (
             <span key={i} className={s.light} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.7}s` }} />
           ))}
           <div className={`${s.train} ambient`}>
-            <img className="sprite" src="/art/metro.webp" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/metro.webp?v=2" alt="" width={512} height={512} />
             <span className={s.car} />
             <span className={s.car} />
           </div>
@@ -108,13 +108,13 @@ export function StudioScene() {
           <span className={s.beamTop} />
           <span className={s.post} />
           <span className={s.rail} />
-          <img className={`sprite ${s.vine}`} src="/art/vine.webp" alt="" width={512} height={512} loading="lazy" />
+          <img className={`sprite ${s.vine}`} src="/art/vine.webp?v=2" alt="" width={512} height={512} loading="lazy" />
         </div>
 
         <div className={s.studio}>
-          <img className={`sprite ${s.host}`} src="/art/sruthi.webp" width={1000} height={1000} alt="Pixel Sruthi in purple glasses and star headphones, flashing a peace sign from her radio desk" fetchPriority="high" />
+          <img className={`sprite ${s.host}`} src="/art/sruthi.webp?v=2" width={1000} height={1000} alt="Pixel Sruthi in purple glasses and star headphones, flashing a peace sign from her radio desk" fetchPriority="high" />
           <div className={s.tv} aria-hidden="true">
-            <img className="sprite" src="/art/tv.webp" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/tv.webp?v=2" alt="" width={512} height={512} />
             <div className={s.screen} data-phase={phase}>
               {phase === 'wave' && (
                 <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={s.wave}>
@@ -126,29 +126,29 @@ export function StudioScene() {
             </div>
           </div>
           <button type="button" className={`${s.cat} ${s.prop}`} aria-expanded={catOpen} aria-controls="cat-hint" onClick={() => { setCatOpen((o) => !o); play('soft') }}>
-            <img className={`sprite ${s.catImg}`} src="/art/sleep.webp" alt="" width={512} height={512} />
+            <img className={`sprite ${s.catImg}`} src="/art/sleep.webp?v=2" alt="" width={512} height={512} />
             <span className={s.tip}>Sleeping cat</span>
             <span className="visually-hidden">Wake the sleeping cat for a hint</span>
           </button>
           <div className={s.desk} aria-hidden="true"><span className={s.deskTop} /><span className={s.deskTrim} /></div>
           <Link to="/branding" className={`${s.tapes} ${s.prop}`} onClick={() => tune('branding')}>
-            <img className="sprite" src="/art/tape.webp" alt="" width={512} height={512} />
-            <img className="sprite" src="/art/tape.webp" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/tape.webp?v=2" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/tape.webp?v=2" alt="" width={512} height={512} />
             <span className={s.tip}>Cassette sleeves: Branding</span>
             <span className="visually-hidden">Cassette sleeves, open Branding</span>
           </Link>
           <Link to="/tech" className={`${s.robot} ${s.prop}`} onClick={() => tune('tech')}>
-            <img className="sprite" src="/art/robot.webp" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/robot.webp?v=2" alt="" width={512} height={512} />
             <span className={s.tip}>Robot: Tech</span>
             <span className="visually-hidden">Robot, open Tech</span>
           </Link>
-          <img className={`sprite ${s.mixer}`} src="/art/mixer.webp" alt="" width={512} height={512} aria-hidden="true" />
+          <img className={`sprite ${s.mixer}`} src="/art/mixer.webp?v=2" alt="" width={512} height={512} aria-hidden="true" />
           <button type="button" className={`${s.mic} ${s.prop}`} onClick={openAsk}>
-            <img className="sprite" src="/art/mic.webp" alt="" width={512} height={512} />
+            <img className="sprite" src="/art/mic.webp?v=2" alt="" width={512} height={512} />
             <span className={s.tip}>Mic: Ask Mini Sruthi</span>
             <span className="visually-hidden">Microphone, ask Mini Sruthi</span>
           </button>
-          <img className={`sprite ${s.tea}`} src="/art/tea.webp" alt="" width={512} height={512} aria-hidden="true" />
+          <img className={`sprite ${s.tea}`} src="/art/tea.webp?v=2" alt="" width={512} height={512} aria-hidden="true" />
         </div>
 
         <div id="cat-hint" className={s.catHint} hidden={!catOpen} role="status">

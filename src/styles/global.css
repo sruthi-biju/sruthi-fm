@@ -105,7 +105,7 @@ p { margin: 0 0 1em; }
   position: fixed; inset: 0; z-index: -1;
   background:
     linear-gradient(180deg, rgb(16 12 37 / 0.72), rgb(16 12 37 / 0.94) 65%, var(--midnight)),
-    url('/art/kochi-960.webp') center 40% / cover no-repeat;
+    url('/art/kochi-960.webp?v=2') center 40% / cover no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -24,7 +24,7 @@
 .train img { width: 100%; height: auto; flex: none; display: block; }
 .car {
   flex: none; width: 62%; aspect-ratio: 0.62; margin-left: -12%;
-  background: url('/art/metro.webp') 72% 0 / 161% auto no-repeat; image-rendering: pixelated;
+  background: url('/art/metro.webp?v=2') 72% 0 / 161% auto no-repeat; image-rendering: pixelated;
 }
 .scene[data-animate] .train { animation: train 24s linear infinite; animation-delay: 1.5s; }
 @keyframes train { 0% { left: 104%; } 38% { left: -24%; } 100% { left: -24%; } }

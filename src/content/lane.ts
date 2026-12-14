@@ -22,7 +22,7 @@ const from = (label: string) => ({ when: T[label].when, title: T[label].label, c
 
 /** Newest first, like a feed. Shops run in walking order (slot 0 is the first shop on the street). */
 export const stories: Story[] = [
-  { id: 'ai-engineering', ...from('AI engineering'), tag: 'AI lab', image: '/art/sruthi-photo.webp', photo: true, alt: 'Sruthi smiling beside a glowing AI Lab sign', shop: { name: 'AI Arcade', slot: 7 }, link: { label: 'See the tech work', href: '/tech' } },
+  { id: 'ai-engineering', ...from('AI engineering'), tag: 'AI lab', image: '/art/sruthi-photo.webp?v=2', photo: true, alt: 'Sruthi smiling beside a glowing AI Lab sign', shop: { name: 'AI Arcade', slot: 7 }, link: { label: 'See the tech work', href: '/tech' } },
   { id: 'joining-tcs', ...from('Joining TCS'), tag: 'First day', image: '/lane/first-day.webp', photo: false, alt: 'Illustration of Sruthi holding up a new office badge in a bright lobby', shop: { name: 'First Fit', slot: 6 } },
   { id: 'graduation', ...from('Graduation'), tag: 'Grad', image: '/lane/graduation.webp', photo: false, alt: 'Illustration of Sruthi in a graduation gown and cap holding a scroll at sunset', shop: { name: 'Photo Studio', slot: 5 } },
   { id: 'drdo-cair', ...from('DRDO CAIR'), tag: 'Bengaluru', image: '/lane/sim-lab.webp', photo: false, alt: 'Illustration of Sruthi at a desk of screens showing swarms of moving points', shop: { name: 'Travel Desk', slot: 4 } },

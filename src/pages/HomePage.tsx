@@ -38,7 +38,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className={s.invite}>
-          <img className="sprite" src="/art/mail.webp" alt="" width={512} height={512} loading="lazy" />
+          <img className="sprite" src="/art/mail.webp?v=2" alt="" width={512} height={512} loading="lazy" />
           <div>
             <h2>Got a project, a role or a robot that needs a face?</h2>
             <p>Send a message through the studio terminal. The mail cat will carry it over.</p>

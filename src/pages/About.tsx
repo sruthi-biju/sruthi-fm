@@ -13,7 +13,6 @@ const readSeen = () => { try { return new Set<string>(JSON.parse(localStorage.ge
 export default function About() {
   useMeta('About', site.shortBio)
   const [params, setParams] = useSearchParams()
-  const [tab, setTab] = useState<'posts' | 'timeline'>(params.get('view') === 'timeline' ? 'timeline' : 'posts')
   const [more, setMore] = useState(false)
   const [seen, setSeen] = useState(readSeen)
   const [story, setStory] = useState<number | null>(null)
@@ -77,38 +76,22 @@ export default function About() {
         ))}
       </nav>
 
-      <div className={s.tabs} role="tablist" aria-label="Profile views">
-        <button role="tab" type="button" aria-selected={tab === 'posts'} onClick={() => setTab('posts')}><span aria-hidden="true">▦</span> Posts</button>
-        <button role="tab" type="button" aria-selected={tab === 'timeline'} onClick={() => setTab('timeline')}><span aria-hidden="true">☰</span> Timeline</button>
+      <div className={s.tabs}>
+        <h2 className={s.tabHead} aria-current="true"><span aria-hidden="true">▦</span> Posts</h2>
+        <Link to="/about/walk" className={s.tabLink}><span aria-hidden="true">▶</span> Walk the timeline</Link>
       </div>
 
-      {tab === 'posts' ? (
-        <ul className={s.grid} role="tabpanel" aria-label="Posts">
-          {posts.map((x) => (
-            <li key={x.id}>
-              <button type="button" className={s.tile} onClick={() => openPost(x.id)} aria-label={`${x.title}, ${x.when}`}>
-                <img src={x.image} alt={x.alt} loading="lazy" style={x.focus ? { objectPosition: x.focus } : undefined} />
-                {x.photo && <span className={s.photoTag}>Photo</span>}
-                <span className={s.hover}><strong>{x.title}</strong><small>{x.when}</small></span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ol className={s.timeline} role="tabpanel" aria-label="Timeline">
-          {stories.filter((x) => x.shop).map((x) => (
-            <li key={x.id}>
-              <img src={x.image} alt="" loading="lazy" />
-              <div>
-                <span className={s.when}>{x.when}</span>
-                <strong>{x.title}</strong>
-                <p>{x.caption}</p>
-                <button type="button" className={s.more} onClick={() => openPost(x.id)}>Open post</button>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
+      <ul className={s.grid} aria-label="Posts">
+        {posts.map((x) => (
+          <li key={x.id}>
+            <button type="button" className={s.tile} onClick={() => openPost(x.id)} aria-label={`${x.title}, ${x.when}`}>
+              <img src={x.image} alt={x.alt} loading="lazy" style={x.focus ? { objectPosition: x.focus } : undefined} />
+              {x.photo && <span className={s.photoTag}>Photo</span>}
+              <span className={s.hover}><strong>{x.title}</strong><small>{x.when}</small></span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <section className={s.cta}>
         <p>{site.cta}</p>

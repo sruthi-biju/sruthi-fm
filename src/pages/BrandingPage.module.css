@@ -1,6 +1,6 @@
 .page { position: relative; }
 .bg { position: fixed; inset: 0; z-index: -1; background:
-  linear-gradient(180deg, rgb(16 12 37 / 0.6), #100c25 75%), url('/art/kochi-960.webp') center 30% / cover; filter: saturate(0.8); }
+  linear-gradient(180deg, rgb(16 12 37 / 0.6), #100c25 75%), url('/art/kochi-960.webp?v=2') center 30% / cover; filter: saturate(0.8); }
 .num { color: var(--coral); }
 .intro { font-size: 1.15rem; color: var(--muted); }
 .desk { position: relative; margin-top: 18px; padding: clamp(24px, 5vw, 56px) clamp(12px, 4vw, 48px) 40px; background:

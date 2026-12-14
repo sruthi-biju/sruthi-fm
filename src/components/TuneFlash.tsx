@@ -5,9 +5,9 @@ import s from './TuneFlash.module.css'
 
 const RESOLVE: Record<StationId, { src?: string; text?: string }> = {
   home: { text: '88.4' },
-  tech: { src: '/art/robot.webp' },
-  branding: { src: '/art/tape.webp' },
-  'side-quests': { src: '/art/capsule.webp' },
+  tech: { src: '/art/robot.webp?v=2' },
+  branding: { src: '/art/tape.webp?v=2' },
+  'side-quests': { src: '/art/capsule.webp?v=2' },
   'dead-air': { text: '@' },
 }
 

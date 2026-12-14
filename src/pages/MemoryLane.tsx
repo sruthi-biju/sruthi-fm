@@ -177,7 +177,7 @@ export default function MemoryLane() {
         <button type="button" className="btn" onClick={() => (atDoor ? enter(near) : walkTo(near, true))}>Enter {cur.shop!.name}</button>
         <button type="button" className={s.pad} aria-label="Walk right" {...hold(1)}><Icon name="arrow" size={22} /></button>
       </div>
-      <p className={s.help}>Keyboard: arrow keys walk, Enter goes inside. Prefer reading? <Link to="/about?view=timeline">See the timeline as a list</Link>. The storefronts are illustrations, not real addresses.</p>
+      <p className={s.help}>Keyboard: arrow keys walk, Enter goes inside. The numbered stops below open each story directly. The storefronts are illustrations, not real addresses.</p>
 
       {open !== null && (
         <StoryViewer list={shops} index={open} mode="post" onIndex={(i) => { setOpen(i); setX(center(shops[i].shop!.slot)) }} onClose={() => { setOpen(null); setPose('front') }} />

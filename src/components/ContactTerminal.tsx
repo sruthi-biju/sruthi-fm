@@ -203,7 +203,7 @@ export function ContactTerminal() {
         <div className={s.back} aria-hidden="true">
           <div className={s.stampRow}>
             <svg className={s.waves} viewBox="0 0 120 50"><path d="M0 10 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M0 25 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M0 40 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" /></svg>
-            <span className={s.stamp}><img className="sprite" src="/art/smile-256.webp" alt="" width={120} height={120} /></span>
+            <span className={s.stamp}><img className="sprite" src="/art/smile-256.webp?v=2" alt="" width={120} height={120} /></span>
           </div>
           <span className={s.line}>Sruthi Biju</span>
           <span className={s.line}>Studio 88.4</span>
@@ -217,7 +217,7 @@ export function ContactTerminal() {
         </div>
       </div>
       <div className={s.cat} ref={cat} aria-hidden="true">
-        <img className="sprite" src={post === 'carry' ? '/art/mail.webp' : post === 'return' ? '/art/walk.webp' : '/art/sleep.webp'} alt="" width={512} height={512} />
+        <img className="sprite" src={post === 'carry' ? '/art/mail.webp?v=2' : post === 'return' ? '/art/walk.webp?v=2' : '/art/sleep.webp?v=2'} alt="" width={512} height={512} />
       </div>
     </div>
   )
