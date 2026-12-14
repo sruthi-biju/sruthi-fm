@@ -1,7 +1,9 @@
 import type { Project } from '../content/types'
 
 export interface GuideLink { label: string; href: string }
-export interface GuideAnswer { answer: string; links: GuideLink[]; matched: boolean; intent?: 'weather' }
+/** How Mini Sruthi feels about her reply. Drives her expression and the effects around her. */
+export type Mood = 'neutral' | 'happy' | 'excited' | 'loved' | 'sad' | 'curious' | 'laugh'
+export interface GuideAnswer { answer: string; links: GuideLink[]; matched: boolean; intent?: 'weather'; mood?: Mood }
 
 export interface ContactInfo { phone?: string; email?: string; linkedin?: string }
 
@@ -27,30 +29,30 @@ const KEYWORDS: [string, string[]][] = [
 const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const has = (q: string, words: string[]) => words.some((w) => new RegExp(`\\b${esc(w)}`).test(q))
 
-const SMALL_TALK: [RegExp, string][] = [
-  [/^(hi|hey+|hello|hiya|yo|hola|namaste|good (morning|afternoon|evening))\b/, 'Hey there! Welcome to 88.4. I can show you the robot, find a brand identity or explain how a project works. What sounds fun?'],
-  [/\bhow are (you|u)\b|\bhow'?s it going\b|\bwhat'?s up\b|\bsup\b/, 'I’m good, thanks! It’s a quiet night at the station and the cat is asleep on the TV. What would you like to see?'],
-  [/\b(who|what) are (you|u)\b|\bare you (real|human|an? ai|a bot)\b|\byour name\b/, 'I’m Mini Sruthi, the station’s pocket guide. I’m not an AI chatbot. I match your question to answers Sruthi wrote and approved, right here in your browser.'],
-  [/\b(thanks|thank you|thx|ty|cheers)\b/, 'Anytime! Shout if you want to see something else.'],
-  [/\b(bye|goodbye|see (you|ya)|good night|gn)\b/, 'Bye for now! The station stays on air whenever you want to come back.'],
-  [/\bjoke\b|\bmake me laugh\b/, 'Why did the robot go to therapy? It had too many unresolved dependencies. Sruthi’s robot only needed a better blink.'],
-  [/\b(what can you do|help|what do you know)\b/, 'I know Sruthi’s projects, her background and how to reach her. Try asking about the robot, xed7, Career Atlas or her contact details.'],
-  [/\bwhat time\b|\btime is it\b/, 'TIME'],
-  [/\b(love|like) (you|this|the site)\b|\b(cool|awesome|nice|amazing|beautiful) (site|website|portfolio)\b/, 'That makes my pixels glow. Thank you! Sruthi built the station herself, so she’ll love hearing it too.'],
-  [/\b(favou?rite|fav) (colou?r)\b/, 'Probably the coral pink on the station buttons. Or maybe the lime in Bytenora.'],
+const SMALL_TALK: [RegExp, string, Mood][] = [
+  [/^(hi|hey+|hello|hiya|yo|hola|namaste|good (morning|afternoon|evening))\b/, 'Hey there! Welcome to 88.4. I can show you the robot, find a brand identity or explain how a project works. What sounds fun?', 'excited'],
+  [/\bhow are (you|u)\b|\bhow'?s it going\b|\bwhat'?s up\b|\bsup\b/, 'I’m good, thanks! It’s a quiet night at the station and the cat is asleep on the TV. What would you like to see?', 'happy'],
+  [/\b(who|what) are (you|u)\b|\bare you (real|human|an? ai|a bot)\b|\byour name\b/, 'I’m Mini Sruthi, the station’s pocket guide. I’m not an AI chatbot. I match your question to answers Sruthi wrote and approved, right here in your browser.', 'curious'],
+  [/\b(thanks|thank you|thx|ty|cheers)\b/, 'Anytime! Shout if you want to see something else.', 'loved'],
+  [/\b(bye|goodbye|see (you|ya)|good night|gn)\b/, 'Bye for now! The station stays on air whenever you want to come back.', 'sad'],
+  [/\bjoke\b|\bmake me laugh\b/, 'Why did the robot go to therapy? It had too many unresolved dependencies. Sruthi’s robot only needed a better blink.', 'laugh'],
+  [/\b(what can you do|help|what do you know)\b/, 'I know Sruthi’s projects, her background and how to reach her. Try asking about the robot, xed7, Career Atlas or her contact details.', 'happy'],
+  [/\bwhat time\b|\btime is it\b/, 'TIME', 'neutral'],
+  [/\b(love|like) (you|this|the site)\b|\b(cool|awesome|nice|amazing|beautiful) (site|website|portfolio)\b/, 'That makes my pixels glow. Thank you! Sruthi built the station herself, so she’ll love hearing it too.', 'loved'],
+  [/\b(favou?rite|fav) (colou?r)\b/, 'Probably the coral pink on the station buttons. Or maybe the lime in Bytenora.', 'happy'],
 ]
 
 function smallTalk(q: string): GuideAnswer | null {
   if (/\bweather\b|\braining\b|\btemperature\b|\bhot outside\b|\bcold outside\b/.test(q)) {
-    return { answer: 'I can check Kochi for you.', links: [], matched: true, intent: 'weather' }
+    return { answer: 'I can check Kochi for you.', links: [], matched: true, intent: 'weather', mood: 'curious' }
   }
-  for (const [re, a] of SMALL_TALK) {
+  for (const [re, a, mood] of SMALL_TALK) {
     if (!re.test(q)) continue
     if (a === 'TIME') {
       const t = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
-      return { answer: `It’s ${t} in Kochi, where the station broadcasts from.`, links: [], matched: true }
+      return { answer: `It’s ${t} in Kochi, where the station broadcasts from.`, links: [], matched: true, mood }
     }
-    return { answer: a, links: [], matched: true }
+    return { answer: a, links: [], matched: true, mood }
   }
   return null
 }
@@ -72,7 +74,7 @@ export function localAnswer(question: string, projects: Project[], contact: Cont
     if (contact.email) links.push({ label: 'Email', href: `mailto:${contact.email}` })
     if (contact.linkedin) links.push({ label: 'LinkedIn', href: contact.linkedin })
     links.push({ label: 'Send a postcard', href: '/contact' })
-    return { answer: bits.length ? `You can reach Sruthi by ${bits.join(', ').replace(/, ([^,]*)$/, ' or $1')}.` : 'The contact page has the current way to reach Sruthi.', links, matched: true }
+    return { answer: bits.length ? `You can reach Sruthi by ${bits.join(', ').replace(/, ([^,]*)$/, ' or $1')}.` : 'The contact page has the current way to reach Sruthi.', links, matched: true, mood: 'happy' }
   }
   const chat = smallTalk(q)
   if (chat) return chat
@@ -114,5 +116,6 @@ export function localAnswer(question: string, projects: Project[], contact: Cont
     answer: MISSING,
     links: [{ label: 'Browse all work', href: '/work' }, { label: 'Contact', href: '/contact' }],
     matched: false,
+    mood: 'sad',
   }
 }
