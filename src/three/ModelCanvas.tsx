@@ -20,6 +20,8 @@ export function ModelCanvas({ kind, progress = 0, reduced = false, onHit, onStag
   const [failed, setFailed] = useState(false)
   const prog = useRef(progress)
   prog.current = progress
+  const red = useRef(reduced)
+  red.current = reduced
 
   useEffect(() => {
     let gone = false
@@ -27,7 +29,7 @@ export function ModelCanvas({ kind, progress = 0, reduced = false, onHit, onStag
     import('./stage').then(async ({ createStage, webglOk }) => {
       if (gone || !ref.current) return
       if (!webglOk()) { setFailed(true); return }
-      const st = await createStage(kind, ref.current)
+      const st = await createStage(kind, ref.current, { reduced: () => red.current })
       if (gone) { st.dispose(); return }
       stage.current = st
       st.setProgress(prog.current)
@@ -67,9 +69,11 @@ export function ModelCanvas({ kind, progress = 0, reduced = false, onHit, onStag
           onPointerMove={(e) => {
             if (reduced || e.pointerType === 'touch' || !stage.current) return
             stage.current.pointer(e.clientX, e.clientY)
+            if (kind === 'quests') return
             if (interactive) e.currentTarget.style.cursor = stage.current.hit(e.clientX, e.clientY) >= 0 ? 'pointer' : ''
           }}
           onClick={(e) => {
+            if (stage.current?.claw) { stage.current.claw.aimAndDrop(e.clientX, e.clientY); return }
             const i = stage.current?.hit(e.clientX, e.clientY) ?? -1
             if (i >= 0) onHit?.(i)
           }}

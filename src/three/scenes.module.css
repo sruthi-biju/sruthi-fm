@@ -43,12 +43,15 @@
 /* Side quests */
 .quests .menu { left: auto; right: 7%; width: min(36%, 460px); }
 .sign { font-size: clamp(1.9rem, 3.6vw, 3.6rem); color: #ffc7a8; background: rgb(18 21 43 / 0.93); padding: 12px; text-align: center; border: 2px solid #76eeed; border-radius: 18px; }
-.draw { display: block; width: 100%; margin-top: 12px; min-height: 52px; font: 400 clamp(1rem, 1.6vw, 1.45rem)/1 var(--font-pixel); color: #ffce99; background: #341946; border: 2px solid #76eeed; border-radius: 10px; cursor: pointer; transition: background-color 0.2s ease-out; }
+.pad { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; margin-top: 12px; }
+.dir { min-height: 52px; font: 400 1.2rem/1 var(--font-mono); color: #76eeed; background: rgb(13 20 44 / 0.92); border: 2px solid #76eeed; border-radius: 10px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dir:active { background: #62efdb; color: #071f31; }
+.dir:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.draw { display: block; width: 100%; min-height: 52px; font: 400 clamp(1rem, 1.6vw, 1.45rem)/1 var(--font-pixel); color: #ffce99; background: #341946; border: 2px solid #76eeed; border-radius: 10px; cursor: pointer; transition: background-color 0.2s ease-out; }
 .draw:hover:not(:disabled) { background: #4a2462; }
 .draw:disabled { opacity: 0.7; cursor: progress; }
 .draw:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .result { min-height: 3.2em; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 4px; color: #fff2dd; text-shadow: 0 1px 3px #000; }
-.result:empty { visibility: hidden; }
 .go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #62efdb; color: #071f31; border-radius: 8px; font: 400 1rem/1 var(--font-pixel); text-decoration: none; text-shadow: none; }
 
 /* Below the fold */
@@ -74,5 +77,7 @@
   .caption { bottom: 4%; font-size: 1rem; white-space: normal; text-align: center; width: 90%; }
   .sign { font-size: 1.6rem; padding: 6px; }
   .note { display: none; }
-  .draw { min-height: 46px; }
+  .draw, .dir { min-height: 46px; }
+  .pad { grid-template-columns: 50px 1fr 50px; margin-top: 8px; }
+  .result { min-height: 2.6em; font-size: 0.9rem; margin-top: 6px; }
 }

@@ -1,5 +1,8 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createClaw, type Claw, type ClawEvent } from './claw'
+
+export type { ClawEvent }
 
 /**
  * The 3D foreground scenes for Tech, Branding and Side quests, built from Sruthi's 3D kit.
@@ -13,8 +16,15 @@ export interface Stage {
   /** Branding: index of the book under the pointer, or -1. Quests: 0 if over the machine. */
   hit(clientX: number, clientY: number): number
   pointer(clientX: number, clientY: number): void
-  /** Quests: turn the dial, wobble the capsules, resolve with the picked capsule index. */
-  spin(choices: number[], reduced: boolean): Promise<number>
+  /** Quests: the claw grabber. */
+  claw?: {
+    steer(dir: number): void
+    drop(): void
+    /** Move to the pointer's spot in the glass and drop. Returns false if the point is outside the glass. */
+    aimAndDrop(clientX: number, clientY: number): boolean
+    busy(): boolean
+    listen(fn: (e: ClawEvent) => void): void
+  }
   resize(): void
   snapshot(): string
   dispose(): void
@@ -25,7 +35,7 @@ async function load(name: string) {
   return (await loader.loadAsync(`/3d/${name}.glb`)).scene
 }
 
-export async function createStage(kind: Kind, canvas: HTMLCanvasElement): Promise<Stage> {
+export async function createStage(kind: Kind, canvas: HTMLCanvasElement, opts: { reduced?: () => boolean } = {}): Promise<Stage> {
   const r = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true })
   r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
   const cam = new T.OrthographicCamera(-4, 4, 3, -3, 0.01, 100)
@@ -47,8 +57,8 @@ export async function createStage(kind: Kind, canvas: HTMLCanvasElement): Promis
 
   const layers: [T.Object3D, T.Vector3][] = []
   head?.traverse((o) => { if (o.userData.explode) layers.push([o, new T.Vector3(...(o.userData.explode as [number, number, number]))]) })
-  const knob = machine?.getObjectByName('Turn_Knob')
-  const balls = machine ? Array.from({ length: 9 }, (_, i) => machine.getObjectByName(`Capsule_0${i + 1}`)) : []
+  let listener: (e: ClawEvent) => void = () => {}
+  let claw: Claw | null = null
 
   let progress = 0, dx = 0, dy = 0, hover = -1, W = 1, H = 1, mobile = false, raf = 0, dead = false
   const ray = new T.Raycaster()
@@ -81,7 +91,7 @@ export async function createStage(kind: Kind, canvas: HTMLCanvasElement): Promis
     if (machine) {
       machine.scale.setScalar(Math.min(1, (w * (mobile ? 0.92 : 0.48)) / 3.5))
       machine.position.set(mobile ? 0 : -w * 0.198, mobile ? 1.14 : -0.19, 0)
-      machine.rotation.set(0.068 + dy * 0.08, 0.154 + dx * 0.17, 0)
+      machine.rotation.set(0.068, 0.154, 0)
     }
     r.render(scene, cam)
   }
@@ -105,6 +115,35 @@ export async function createStage(kind: Kind, canvas: HTMLCanvasElement): Promis
     return targets.findIndex((o) => ray.intersectObject(o, true).length > 0)
   }
 
+  // The claw runs a short animation loop while anything moves, then sleeps.
+  let loop = 0, last = 0
+  const tick = (now: number) => {
+    loop = 0
+    if (dead || !claw) return
+    const dt = Math.min(0.05, (now - last) / 1000 || 1 / 60)
+    last = now
+    const moving = claw.step(dt)
+    render()
+    if (moving) { loop = requestAnimationFrame(tick) }
+  }
+  const wake = () => { if (!loop && !dead) { last = performance.now(); loop = requestAnimationFrame(tick) } }
+  if (machine) claw = createClaw(machine, opts.reduced ?? (() => false), (e) => listener(e))
+
+  function localX(cx: number, cy: number) {
+    const p = toNdc(cx, cy)
+    ray.setFromCamera(new T.Vector2(p.x, -p.y), cam)
+    if (!machine) return null
+    machine.updateMatrixWorld()
+    const inv = machine.matrixWorld.clone().invert()
+    const o = ray.ray.origin.clone().applyMatrix4(inv)
+    const d = ray.ray.direction.clone().transformDirection(inv)
+    if (Math.abs(d.z) < 1e-6) return null
+    const k = (0.27 - o.z) / d.z
+    const hitX = o.x + d.x * k, hitY = o.y + d.y * k
+    if (hitX < -1.38 || hitX > 1.38 || hitY < -0.75 || hitY > 1.85) return null
+    return hitX
+  }
+
   resize()
   return {
     setProgress(t) { progress = Math.min(1, Math.max(0, t)); queue() },
@@ -115,31 +154,20 @@ export async function createStage(kind: Kind, canvas: HTMLCanvasElement): Promis
       if (kind === 'branding') hover = hit(cx, cy)
       queue()
     },
-    spin(choices, reduced) {
-      const pick = choices[Math.floor(Math.random() * choices.length)]
-      return new Promise((done) => {
-        const start = performance.now()
-        const frame = (t: number) => {
-          if (dead) return done(pick)
-          const f = reduced ? 1 : Math.min(1, (t - start) / 880)
-          if (knob) knob.rotation.z = -Math.PI * 2 * f
-          balls.forEach((b, i) => {
-            if (!b) return
-            b.rotation.z = reduced ? 0 : Math.sin(f * Math.PI * 4 + i) * Math.sin(f * Math.PI) * 0.58
-            b.scale.setScalar(i === pick ? 1 + 0.17 * Math.sin(f * Math.PI) : 1)
-          })
-          render()
-          if (f < 1) requestAnimationFrame(frame)
-          else done(pick)
-        }
-        requestAnimationFrame(frame)
-      })
-    },
+    claw: claw ? {
+      steer(dir) { claw!.steer(dir); wake() },
+      drop() { claw!.drop(); wake() },
+      aimAndDrop(cx, cy) { const x = localX(cx, cy); if (x === null) return false; claw!.aimAndDrop(x); wake(); return true },
+      busy: () => claw!.busy(),
+      listen(fn) { listener = fn },
+    } : undefined,
     resize,
     snapshot() { render(); return canvas.toDataURL('image/png') },
     dispose() {
       dead = true
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(loop)
+      claw?.dispose()
       scene.traverse((o) => {
         const m = o as T.Mesh
         m.geometry?.dispose()

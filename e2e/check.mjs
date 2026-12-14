@@ -100,11 +100,11 @@ const focused = await page.evaluate(() => document.activeElement?.textContent ??
 focused.includes('Ask Mini Sruthi') ? pass('Close removes only ask param and returns focus') : fail('focus return: ' + focused)
 // gacha machine
 await page.goto(BASE + '/side-quests', { waitUntil: 'networkidle' })
-await page.getByRole('button', { name: 'Turn the dial +' }).focus()
+await page.getByRole('button', { name: 'Drop the claw' }).focus()
 await page.keyboard.press('Enter')
-await page.waitForTimeout(1600)
+await page.waitForFunction(() => /You won|came up empty|slipped/.test(document.querySelector('[role=status]')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => {})
 const won = await page.locator('[role=status]').innerText()
-;/Sonderfolk|Pixel garden|Dead Air/.test(won) ? pass('Gacha dial draws a side quest by keyboard') : fail('gacha: ' + won)
+;/You won|came up empty|slipped/.test(won) ? pass('Claw drops by keyboard and reports the result') : fail('claw: ' + won)
 // pixel garden
 await page.goto(BASE + '/side-quests/pixel-garden', { waitUntil: 'networkidle' })
 await page.getByRole('radio', { name: 'Storm' }).check()

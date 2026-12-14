@@ -86,5 +86,5 @@ The foregrounds come from Sruthi's Three.js asset kit. Models live in `public/3d
 
 - Tech: the head separates as you scroll (sticky stage in a taller wrapper). The slider and "Take it apart" button drive the same progress. With reduced motion the page does not scroll-scrub; use the slider.
 - Branding: clicking a book opens XED7 or Arc Story Design. Text links sit under the desk.
-- Side quests: "Turn the dial" spins the gacha and only draws capsules that map to real quests (film: Sonderfolk, flask/code/controller: Dead Air, leaf: Pixel garden).
+- Side quests: a claw grabber inside the gacha glass (`src/three/claw.ts`). Capsules are 2D physics bodies piled on the floor; the claw swings on its cable, drops, closes, can slip on off-centre grabs, and carries a capsule to the chute on the left. It pops out of the machine door and the page shows its quest. Every capsule maps to Sonderfolk, Pixel garden or Dead Air. Arrow buttons/keys steer, tap the glass to aim and drop. Without WebGL the Drop button draws a quest directly.
 - The head is a stylised illustration, not an engineering model of the capstone robot.
