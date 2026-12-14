@@ -216,9 +216,11 @@ export default function MiniSruthi({ onClose }: { onClose: () => void }) {
         </header>
 
         <div className={s.hero} aria-hidden="true">
-          <span className={s.halo} data-mood={fx?.mood ?? line.mood ?? 'neutral'} />
-          <img className={`sprite ${s.me}`} data-face={face} src={`/art/${face}.webp?v=2`} alt="" width={512} height={512} />
-          {fx && <Effects key={fx.key} mood={fx.mood} />}
+          <div className={s.heroBox}>
+            <span className={s.halo} data-mood={fx?.mood ?? line.mood ?? 'neutral'} />
+            <img className={`sprite ${s.me}`} data-face={face} src={`/art/${face}.webp?v=2`} alt="" width={512} height={512} />
+            {fx && <Effects key={fx.key} mood={fx.mood} />}
+          </div>
         </div>
 
         {!consented ? (

@@ -6,12 +6,13 @@
   position: relative; width: min(520px, calc(100% - 32px)); height: min(880px, calc(100dvh - 32px));
   overflow: hidden; isolation: isolate; border: 3px solid #000; border-radius: 18px; box-shadow: 0 0 0 3px #76eeed, 12px 12px 0 rgb(0 0 0 / 0.5);
   background: #071526; animation: open 0.25s ease-out both;
+  display: flex; flex-direction: column;
 }
 @keyframes open { from { opacity: 0; scale: 0.97; } }
 .bg { position: absolute; inset: 0; z-index: -2; }
 .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
 
-.top { position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 14px 0; }
+.top { flex: none; position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 14px 0; }
 .titles { padding: 6px 12px; background: rgb(13 18 40 / 0.85); border: 2px solid #76eeed; border-radius: 10px; }
 .titles h2 { margin: 0; font: 400 1.2rem/1.1 var(--font-pixel); color: #ffc7a8; }
 .titles p { margin: 2px 0 0; font: 0.85rem/1.2 var(--font-mono); color: #9dfaea; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -22,7 +23,9 @@
 .tool:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
 /* Mini Sruthi and her mood effects */
-.hero { position: absolute; z-index: 1; left: 50%; translate: -50% 0; bottom: 34%; width: min(78%, 400px); aspect-ratio: 1; pointer-events: none; }
+/* She always keeps at least this much of the screen; the dialogue below scrolls instead of covering her. */
+.hero { position: relative; z-index: 1; flex: 1 1 auto; min-height: clamp(210px, 38%, 420px); display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.heroBox { position: relative; height: 100%; max-height: 420px; aspect-ratio: 1; max-width: 100%; }
 .halo { position: absolute; left: 14%; right: 14%; top: 12%; bottom: 0; border-radius: 50% 50% 12% 12%; background: radial-gradient(circle at 50% 40%, rgb(118 238 237 / 0.55), rgb(118 238 237 / 0.08) 62%, transparent 70%); transition: background 0.5s ease-out; }
 .halo[data-mood='happy'], .halo[data-mood='excited'], .halo[data-mood='laugh'] { background: radial-gradient(circle at 50% 40%, rgb(255 227 107 / 0.6), rgb(255 227 107 / 0.1) 62%, transparent 70%); }
 .halo[data-mood='loved'] { background: radial-gradient(circle at 50% 40%, rgb(255 92 154 / 0.55), rgb(255 92 154 / 0.1) 62%, transparent 70%); }
@@ -61,7 +64,7 @@
 @keyframes rain { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 0.9; } 100% { opacity: 0; translate: 0 70px; } }
 
 /* Dialogue: name tab, speech bubble and stacked choices, like a story game. */
-.panel { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-height: 64%; overflow-y: auto; padding: 0 16px 16px; padding-bottom: calc(16px + var(--safe-b, 0px)); display: grid; gap: 8px; }
+.panel { position: relative; z-index: 2; flex: 0 1 auto; min-height: 0; margin-top: -48px; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; padding-bottom: calc(16px + var(--safe-b, 0px)); display: grid; gap: 8px; }
 .you { justify-self: end; max-width: 85%; margin: 0; padding: 6px 12px; background: rgb(13 18 40 / 0.85); color: #cfe9ff; border-radius: 10px; font-size: 0.92rem; }
 .you span { font: 400 0.8rem/1 var(--font-pixel); color: #76eeed; margin-right: 6px; }
 .bubble { position: relative; margin-top: 18px; padding: 22px 18px 16px; background: #fff8ef; color: #1e1636; border: 3px solid #7b2fa8; border-radius: 16px; box-shadow: 0 5px 0 #4a1c66; }
@@ -107,8 +110,7 @@
 
 @media (max-width: 720px) {
   .stage { width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
-  .hero { width: min(86%, 380px); bottom: 38%; }
-  .panel { max-height: 66%; padding: 0 12px 12px; }
+  .panel { padding: 0 12px 12px; margin-top: -36px; }
   .choice { min-height: 46px; padding: 9px 14px; font-size: 0.95rem; }
   .bubble p { font-size: 1rem; }
 }
