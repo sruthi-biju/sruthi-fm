@@ -86,7 +86,6 @@ export default function About() {
           <li key={x.id}>
             <button type="button" className={s.tile} onClick={() => openPost(x.id)} aria-label={`${x.title}, ${x.when}`}>
               <img src={x.image} alt={x.alt} loading="lazy" style={x.focus ? { objectPosition: x.focus } : undefined} />
-              {x.photo && <span className={s.photoTag}>Photo</span>}
               <span className={s.hover}><strong>{x.title}</strong><small>{x.when}</small></span>
             </button>
           </li>
