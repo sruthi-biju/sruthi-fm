@@ -46,7 +46,7 @@ export const site = {
   ],
   phone: '+91 83019 45116',
   linkedin: 'https://www.linkedin.com/in/sruthibiju-/',
-  cta: 'Have a project in mind? Tell me what you want someone to notice first.',
+  cta: 'Have a project in mind? Let’s get in touch 👋',
   socials: [
     { label: 'GitHub', href: 'https://github.com/sruthi-biju' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sruthibiju-/' },
